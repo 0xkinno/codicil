@@ -11,8 +11,8 @@
 - [ ] Ship Weeks badges from real use: first hybrid tx, first QoreSeal key, first contract with a PQC check
 
 ## Phase 2: Contract
-- [ ] QorePQC.sol fail-closed, CodicilEstate.sol complete, texts rebuilt on chain
-- [ ] 60+ Foundry tests incl. malformed precompile, fuzz, 6 invariants; tests.txt generated
+- [x] QorePQC.sol fail-closed, CodicilEstate.sol complete, texts rebuilt on chain
+- [x] 60+ Foundry tests incl. malformed precompile, fuzz, 6 invariants; tests.txt generated (134 passing)
 - [ ] Deploy to diana; deployments/diana.json; QCAI Stage 1, fixes, Stage 2; docs/AUDIT.md
 
 ## Phase 3: Crypto + chain library
