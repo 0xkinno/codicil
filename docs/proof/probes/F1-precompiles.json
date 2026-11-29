@@ -1,0 +1,31 @@
+{
+  "probe": "F1-precompiles",
+  "ranAt": "2026-11-29T12:46:48.279Z",
+  "endpoints": {
+    "EVM": "https://evm-testnet.qore.host",
+    "REST": "https://api-testnet.qore.host",
+    "RPC": "https://rpc-testnet.qore.host"
+  },
+  "question": "Do pqcVerify and pqcKeyStatus answer on diana with the documented ABI?",
+  "pqcKeyStatus": {
+    "account": "0x000000000000000000000000000000000000dEaD",
+    "raw": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "error": null,
+    "decoded": [
+      false,
+      0,
+      "0x",
+      false
+    ]
+  },
+  "pqcVerify": {
+    "note": "zero key, zero signature, message 0x1234: expected false",
+    "raw": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "error": null,
+    "decodedBool": false
+  },
+  "pqcVerifySwappedLengths": {
+    "raw": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "error": null
+  }
+}

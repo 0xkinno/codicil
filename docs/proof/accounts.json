@@ -1,0 +1,42 @@
+{
+  "TREASURY": {
+    "evm": "0x5183054daA9c2875674266D7DcBC62721fD24eeF",
+    "cosmos": "qor12xps2nd2ns582e6zvmtae0rzwg0aynh0h5kgjh"
+  },
+  "RELAYER": {
+    "evm": "0xF63711f4a895eAcD27A1850D7e15d29492619CbC",
+    "cosmos": "qor17cm3ra9gjh4v6faps5xhu9wjjjfxr89u0q0g6v"
+  },
+  "DEPLOYER": {
+    "evm": "0xB46F9d6581d5c696147Aa2bF249503A5f863798b",
+    "cosmos": "qor1k3he6evp6hrfv9r652ljf9gr5huxx7vtvptm9p"
+  },
+  "DEMO_GUARDIAN": {
+    "evm": "0xd06D9cE5F8fd835B33492eDb2147f97e93340351",
+    "cosmos": "qor16pkeee0clkp4kv6f9mdjz3le06fngq63zpeyp3"
+  },
+  "KEEPER_OWNER": {
+    "evm": "0xed1Da91177645099a01A011336Fd875aaC848e4D",
+    "cosmos": "qor1a5w6jythv3gfngq6qyfndlv8t2kgfrjdkuy24s"
+  },
+  "RECORDED_OWNER": {
+    "evm": "0xF55AD55a71b79D118243829cc9f14aCC4122Cb8F",
+    "cosmos": "qor174dd2kn3k7w3rqjrs2wvnu22e3qj9ju03v62yy"
+  },
+  "RECORDED_HEIR": {
+    "evm": "0x02225E62580a1c99BE40c7F9Eb486c843dA73dAa",
+    "cosmos": "qor1qg39ucjcpgwfn0jqclu7kjrvss76w0d2atwsww"
+  },
+  "RECORDED_G1": {
+    "evm": "0x231Dea77B64c9F673B0F31aB79D393c9C8cdA106",
+    "cosmos": "qor1yvw75aakfj0kwwc0xx4hn5une8yvmggxfjv5ly"
+  },
+  "RECORDED_G2": {
+    "evm": "0x94Cd464A671543d02D09b37aFE3a00098c2925d2",
+    "cosmos": "qor1jnx5vjn8z4paqtgfkda0uwsqpxxzjfwj5nk5zf"
+  },
+  "RECORDED_G3": {
+    "evm": "0xD5387A0DBd2b18C1a96AEe9009DE89dE2711C288",
+    "cosmos": "qor165u85rda9vvvr2t2a6gqnh5fmcn3rs5gdepdqg"
+  }
+}

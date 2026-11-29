@@ -16,7 +16,7 @@
 - [ ] Deploy to diana; deployments/diana.json; QCAI Stage 1, fixes, Stage 2; docs/AUDIT.md
 
 ## Phase 3: Crypto + chain library
-- [ ] lib/crypto: seal bundle, Shamir 2-of-3, reseal-to-heir, open; vitest round trips + negative tests (A1, A2, A13)
+- [x] lib/crypto: seal bundle, Shamir 2-of-3, reseal-to-heir, open; vitest round trips + negative tests (A1, A2, A13)
 - [ ] lib/identity: QoreX (signArbitrary, capabilities) + browser key (encrypted IndexedDB, backup file)
 - [ ] lib/chain: register ML-DSA-87 with PoP, register KEM key, recipient card, handles resolve, read estate from events, write via relayer
 

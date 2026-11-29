@@ -1,0 +1,24 @@
+{
+  "probe": "F2-state-override",
+  "ranAt": "2026-11-29T12:46:49.710Z",
+  "endpoints": {
+    "EVM": "https://evm-testnet.qore.host",
+    "REST": "https://api-testnet.qore.host",
+    "RPC": "https://rpc-testnet.qore.host"
+  },
+  "question": "Does eth_call with a state-override object drop the PQC precompiles?",
+  "plain": {
+    "result": "0x0000000000000000.. (160 bytes)",
+    "error": null
+  },
+  "emptyOverrideObject": {
+    "result": "0x.. (0 bytes)",
+    "error": null
+  },
+  "balanceOverride": {
+    "result": "0x.. (0 bytes)",
+    "error": null
+  },
+  "dropped": true,
+  "consequence": "The relayer simulates with plain eth_call and never passes a state-override object."
+}

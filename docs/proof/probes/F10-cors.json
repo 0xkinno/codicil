@@ -1,0 +1,40 @@
+{
+  "probe": "F10-cors",
+  "ranAt": "2026-11-29T12:46:52.064Z",
+  "endpoints": {
+    "EVM": "https://evm-testnet.qore.host",
+    "REST": "https://api-testnet.qore.host",
+    "RPC": "https://rpc-testnet.qore.host"
+  },
+  "question": "Can the browser read the public REST and EVM endpoints without our gateway?",
+  "results": [
+    {
+      "name": "EVM JSON-RPC",
+      "url": "https://evm-testnet.qore.host",
+      "preflightStatus": 204,
+      "preflightAllowOrigin": "*",
+      "preflightAllowHeaders": "content-type",
+      "actualStatus": 200,
+      "actualAllowOrigin": "*"
+    },
+    {
+      "name": "REST",
+      "url": "https://api-testnet.qore.host/cosmos/base/tendermint/v1beta1/node_info",
+      "preflightStatus": 200,
+      "preflightAllowOrigin": "*",
+      "preflightAllowHeaders": "Content-Type",
+      "actualStatus": 200,
+      "actualAllowOrigin": "*"
+    },
+    {
+      "name": "CometBFT RPC",
+      "url": "https://rpc-testnet.qore.host/status",
+      "preflightStatus": 204,
+      "preflightAllowOrigin": "*",
+      "preflightAllowHeaders": "content-type",
+      "actualStatus": 200,
+      "actualAllowOrigin": "*"
+    }
+  ],
+  "browserDirectRead": true
+}
