@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Strip any tool-attribution trailers so 0xkinno stays the only author on record.
+f="$1"
+sed -i -E '/^[[:space:]]*(co-authored-by:.*(claude|anthropic)|claude-session:.*|.*generated with.*claude code.*)$/Id' "$f"
+# trim trailing blank lines
+sed -i -e :a -e '/^\n*$/{$d;N;ba' -e '}' "$f"
