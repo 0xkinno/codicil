@@ -1,112 +1,257 @@
 {
   "probe": "F5-blocktime",
-  "ranAt": "2026-11-29T12:49:57.171Z",
+  "ranAt": "2026-11-29T12:56:57.441Z",
   "endpoints": {
     "EVM": "https://evm-testnet.qore.host",
     "REST": "https://api-testnet.qore.host",
     "RPC": "https://rpc-testnet.qore.host"
   },
   "question": "Block time on diana, and drift of block.timestamp against wall clock",
-  "windowMinutes": 3,
-  "sampleCount": 18,
-  "blocks": 120,
-  "chainSeconds": 175,
-  "avgBlockTimeSeconds": 1.458,
+  "windowMinutes": 8,
+  "sampleCount": 47,
+  "blocks": 322,
+  "chainSeconds": 473,
+  "avgBlockTimeSeconds": 1.469,
   "driftSeconds": {
-    "min": 2,
-    "max": 3,
-    "mean": 2.33
+    "min": 1,
+    "max": 4,
+    "mean": 2.47
   },
   "samples": [
     {
-      "number": 10969828,
-      "blockTs": 1795956409,
-      "wallTs": 1795956412
+      "number": 10969911,
+      "blockTs": 1795956531,
+      "wallTs": 1795956533
     },
     {
-      "number": 10969835,
-      "blockTs": 1795956419,
-      "wallTs": 1795956422
+      "number": 10969918,
+      "blockTs": 1795956541,
+      "wallTs": 1795956543
     },
     {
-      "number": 10969843,
-      "blockTs": 1795956431,
-      "wallTs": 1795956433
+      "number": 10969925,
+      "blockTs": 1795956551,
+      "wallTs": 1795956554
     },
     {
-      "number": 10969850,
-      "blockTs": 1795956441,
-      "wallTs": 1795956443
+      "number": 10969932,
+      "blockTs": 1795956561,
+      "wallTs": 1795956564
     },
     {
-      "number": 10969857,
-      "blockTs": 1795956451,
-      "wallTs": 1795956453
+      "number": 10969939,
+      "blockTs": 1795956571,
+      "wallTs": 1795956574
     },
     {
-      "number": 10969864,
-      "blockTs": 1795956461,
-      "wallTs": 1795956463
+      "number": 10969946,
+      "blockTs": 1795956582,
+      "wallTs": 1795956585
     },
     {
-      "number": 10969871,
-      "blockTs": 1795956472,
-      "wallTs": 1795956474
+      "number": 10969953,
+      "blockTs": 1795956592,
+      "wallTs": 1795956595
     },
     {
-      "number": 10969878,
-      "blockTs": 1795956482,
-      "wallTs": 1795956484
+      "number": 10969961,
+      "blockTs": 1795956604,
+      "wallTs": 1795956605
     },
     {
-      "number": 10969885,
-      "blockTs": 1795956492,
-      "wallTs": 1795956495
+      "number": 10969967,
+      "blockTs": 1795956613,
+      "wallTs": 1795956616
     },
     {
-      "number": 10969892,
-      "blockTs": 1795956503,
-      "wallTs": 1795956505
+      "number": 10969974,
+      "blockTs": 1795956623,
+      "wallTs": 1795956626
     },
     {
-      "number": 10969899,
-      "blockTs": 1795956513,
-      "wallTs": 1795956515
+      "number": 10969982,
+      "blockTs": 1795956634,
+      "wallTs": 1795956636
     },
     {
-      "number": 10969906,
-      "blockTs": 1795956523,
-      "wallTs": 1795956525
+      "number": 10969988,
+      "blockTs": 1795956643,
+      "wallTs": 1795956646
     },
     {
-      "number": 10969912,
-      "blockTs": 1795956532,
-      "wallTs": 1795956535
+      "number": 10969996,
+      "blockTs": 1795956655,
+      "wallTs": 1795956657
     },
     {
-      "number": 10969920,
-      "blockTs": 1795956544,
-      "wallTs": 1795956546
+      "number": 10970003,
+      "blockTs": 1795956665,
+      "wallTs": 1795956667
     },
     {
-      "number": 10969927,
-      "blockTs": 1795956554,
-      "wallTs": 1795956556
+      "number": 10970009,
+      "blockTs": 1795956674,
+      "wallTs": 1795956677
     },
     {
-      "number": 10969934,
-      "blockTs": 1795956564,
-      "wallTs": 1795956566
+      "number": 10970016,
+      "blockTs": 1795956684,
+      "wallTs": 1795956687
     },
     {
-      "number": 10969941,
-      "blockTs": 1795956574,
-      "wallTs": 1795956577
+      "number": 10970023,
+      "blockTs": 1795956695,
+      "wallTs": 1795956697
     },
     {
-      "number": 10969948,
-      "blockTs": 1795956584,
-      "wallTs": 1795956587
+      "number": 10970030,
+      "blockTs": 1795956705,
+      "wallTs": 1795956708
+    },
+    {
+      "number": 10970037,
+      "blockTs": 1795956715,
+      "wallTs": 1795956718
+    },
+    {
+      "number": 10970044,
+      "blockTs": 1795956725,
+      "wallTs": 1795956728
+    },
+    {
+      "number": 10970051,
+      "blockTs": 1795956736,
+      "wallTs": 1795956739
+    },
+    {
+      "number": 10970058,
+      "blockTs": 1795956746,
+      "wallTs": 1795956749
+    },
+    {
+      "number": 10970065,
+      "blockTs": 1795956757,
+      "wallTs": 1795956759
+    },
+    {
+      "number": 10970072,
+      "blockTs": 1795956768,
+      "wallTs": 1795956769
+    },
+    {
+      "number": 10970079,
+      "blockTs": 1795956778,
+      "wallTs": 1795956780
+    },
+    {
+      "number": 10970086,
+      "blockTs": 1795956788,
+      "wallTs": 1795956790
+    },
+    {
+      "number": 10970093,
+      "blockTs": 1795956799,
+      "wallTs": 1795956801
+    },
+    {
+      "number": 10970100,
+      "blockTs": 1795956809,
+      "wallTs": 1795956811
+    },
+    {
+      "number": 10970107,
+      "blockTs": 1795956820,
+      "wallTs": 1795956821
+    },
+    {
+      "number": 10970113,
+      "blockTs": 1795956828,
+      "wallTs": 1795956832
+    },
+    {
+      "number": 10970121,
+      "blockTs": 1795956840,
+      "wallTs": 1795956842
+    },
+    {
+      "number": 10970127,
+      "blockTs": 1795956849,
+      "wallTs": 1795956852
+    },
+    {
+      "number": 10970134,
+      "blockTs": 1795956860,
+      "wallTs": 1795956863
+    },
+    {
+      "number": 10970141,
+      "blockTs": 1795956870,
+      "wallTs": 1795956873
+    },
+    {
+      "number": 10970148,
+      "blockTs": 1795956881,
+      "wallTs": 1795956883
+    },
+    {
+      "number": 10970155,
+      "blockTs": 1795956891,
+      "wallTs": 1795956894
+    },
+    {
+      "number": 10970162,
+      "blockTs": 1795956901,
+      "wallTs": 1795956904
+    },
+    {
+      "number": 10970170,
+      "blockTs": 1795956912,
+      "wallTs": 1795956914
+    },
+    {
+      "number": 10970177,
+      "blockTs": 1795956922,
+      "wallTs": 1795956924
+    },
+    {
+      "number": 10970184,
+      "blockTs": 1795956933,
+      "wallTs": 1795956935
+    },
+    {
+      "number": 10970191,
+      "blockTs": 1795956943,
+      "wallTs": 1795956945
+    },
+    {
+      "number": 10970198,
+      "blockTs": 1795956953,
+      "wallTs": 1795956955
+    },
+    {
+      "number": 10970205,
+      "blockTs": 1795956963,
+      "wallTs": 1795956966
+    },
+    {
+      "number": 10970212,
+      "blockTs": 1795956974,
+      "wallTs": 1795956976
+    },
+    {
+      "number": 10970219,
+      "blockTs": 1795956984,
+      "wallTs": 1795956986
+    },
+    {
+      "number": 10970226,
+      "blockTs": 1795956994,
+      "wallTs": 1795956997
+    },
+    {
+      "number": 10970233,
+      "blockTs": 1795957004,
+      "wallTs": 1795957007
     }
   ]
 }
