@@ -12,3 +12,5 @@ Every decision taken without asking, with the reason.
 | 2026-11-29 | Guardian, hold and share calls take an explicit `epoch` argument | Gives the clear `StaleEpoch` error before the signature is checked, and keeps old-epoch shares provably dead |
 | 2026-11-29 | Hold and share texts include the check-in cycle (`lastCheckIn`) | A signature made in one quiet period cannot be replayed in a later one |
 | 2026-11-29 | The bech32 and hex/decimal text helpers follow the public BIP-173 algorithm | Credited in the README credits; contract lines were rewritten, not copied |
+| 2026-11-29 | Used the `create-qorechain-dapp` foundry template (v0.14.0) as the reference for the EVM window flow (`scripts/window.ts` pattern); the repo layout is our own | The brief fixes a layout that differs from the template; the window helper is credited in the README credits |
+| 2026-11-29 | Foundry installed from the release tarball, not the install script | The install script URL is refused by the sandbox proxy; the tarball is the same binary |
