@@ -1,0 +1,112 @@
+{
+  "probe": "F5-blocktime",
+  "ranAt": "2026-11-29T12:49:57.171Z",
+  "endpoints": {
+    "EVM": "https://evm-testnet.qore.host",
+    "REST": "https://api-testnet.qore.host",
+    "RPC": "https://rpc-testnet.qore.host"
+  },
+  "question": "Block time on diana, and drift of block.timestamp against wall clock",
+  "windowMinutes": 3,
+  "sampleCount": 18,
+  "blocks": 120,
+  "chainSeconds": 175,
+  "avgBlockTimeSeconds": 1.458,
+  "driftSeconds": {
+    "min": 2,
+    "max": 3,
+    "mean": 2.33
+  },
+  "samples": [
+    {
+      "number": 10969828,
+      "blockTs": 1795956409,
+      "wallTs": 1795956412
+    },
+    {
+      "number": 10969835,
+      "blockTs": 1795956419,
+      "wallTs": 1795956422
+    },
+    {
+      "number": 10969843,
+      "blockTs": 1795956431,
+      "wallTs": 1795956433
+    },
+    {
+      "number": 10969850,
+      "blockTs": 1795956441,
+      "wallTs": 1795956443
+    },
+    {
+      "number": 10969857,
+      "blockTs": 1795956451,
+      "wallTs": 1795956453
+    },
+    {
+      "number": 10969864,
+      "blockTs": 1795956461,
+      "wallTs": 1795956463
+    },
+    {
+      "number": 10969871,
+      "blockTs": 1795956472,
+      "wallTs": 1795956474
+    },
+    {
+      "number": 10969878,
+      "blockTs": 1795956482,
+      "wallTs": 1795956484
+    },
+    {
+      "number": 10969885,
+      "blockTs": 1795956492,
+      "wallTs": 1795956495
+    },
+    {
+      "number": 10969892,
+      "blockTs": 1795956503,
+      "wallTs": 1795956505
+    },
+    {
+      "number": 10969899,
+      "blockTs": 1795956513,
+      "wallTs": 1795956515
+    },
+    {
+      "number": 10969906,
+      "blockTs": 1795956523,
+      "wallTs": 1795956525
+    },
+    {
+      "number": 10969912,
+      "blockTs": 1795956532,
+      "wallTs": 1795956535
+    },
+    {
+      "number": 10969920,
+      "blockTs": 1795956544,
+      "wallTs": 1795956546
+    },
+    {
+      "number": 10969927,
+      "blockTs": 1795956554,
+      "wallTs": 1795956556
+    },
+    {
+      "number": 10969934,
+      "blockTs": 1795956564,
+      "wallTs": 1795956566
+    },
+    {
+      "number": 10969941,
+      "blockTs": 1795956574,
+      "wallTs": 1795956577
+    },
+    {
+      "number": 10969948,
+      "blockTs": 1795956584,
+      "wallTs": 1795956587
+    }
+  ]
+}
