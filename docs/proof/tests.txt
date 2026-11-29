@@ -1,0 +1,8 @@
+generated: 2026-11-29T12:45:46Z
+forge: forge Version: 1.5.1-stable
+commit: 96d52f8
+total_passed: 134
+total_failed: 0
+invariants_passed: 6
+fuzz_passed: 5
+summary: Ran 11 test suites in 2.84s (6.78s CPU time): 134 tests passed, 0 failed, 0 skipped (134 total tests)
