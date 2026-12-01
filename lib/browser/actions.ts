@@ -20,11 +20,24 @@ export async function relayCall(fn: string, args: unknown[]): Promise<RelayResul
 
 export async function publishCard(l: Loaded): Promise<void> {
   const card = makeCard(l.acc, l.seal);
-  const r = await fetch("/api/directory", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ card }) });
-  if (!r.ok) throw new Error((await r.json()).error ?? "could not publish card");
+  try { localStorage.setItem(`codicil.card.${l.acc.cosmos}`, JSON.stringify(card)); } catch { /* storage unavailable */ }
+  let last = "could not publish card";
+  for (let i = 0; i < 10; i++) {
+    const r = await fetch("/api/directory", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ card }) });
+    if (r.ok) return;
+    last = (await r.json()).error ?? last;
+    await new Promise((x) => setTimeout(x, 2500)); // keys take a few seconds to become visible on chain
+  }
+  throw new Error(last);
+}
+
+export function localCard(address: string): RecipientCard | null {
+  try { const raw = localStorage.getItem(`codicil.card.${address}`); return raw ? JSON.parse(raw) : null; } catch { return null; }
 }
 
 export async function recipientByAddress(address: string): Promise<SealRecipient> {
+  const mine = localCard(address);
+  if (mine) return recipientFromCard(mine);
   const r = await fetch(`/api/directory?address=${encodeURIComponent(address)}`);
   if (!r.ok) throw new Error(`${address} has not published a recipient card yet. Ask them to open Codicil once and press "Publish my card".`);
   return recipientFromCard(((await r.json()) as { card: RecipientCard }).card);

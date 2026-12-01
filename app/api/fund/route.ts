@@ -13,7 +13,7 @@ export async function POST(req: Request) {
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0] ?? "local";
   const day = new Date().toISOString().slice(0, 10);
   if (!(await setNx(`fund:addr:${address}`, "1", 86400))) return NextResponse.json({ error: "this address was already funded today" }, { status: 429 });
-  if (!(await setNx(`fund:ip:${ip}`, "1", 20))) return NextResponse.json({ error: "slow down" }, { status: 429 });
+  if (!(await setNx(`fund:ip:${ip}`, "1", 8))) return NextResponse.json({ error: "slow down" }, { status: 429 });
   if ((await incr(`fund:day:${day}`)) > DAILY_CAP) return NextResponse.json({ error: "the test faucet is empty for today" }, { status: 429 });
   try {
     const treasury = await accountFor("TREASURY");

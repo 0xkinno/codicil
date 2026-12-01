@@ -105,7 +105,7 @@ export async function kemRegistered(address: string): Promise<boolean> {
   const r = await fetch(`${NET.rest}/qorechain/pqc/v1/kem/${address}`);
   if (!r.ok) return false;
   const j: any = await r.json().catch(() => ({}));
-  return Boolean(j?.public_key ?? j?.kem_key ?? j?.key ?? (j && Object.keys(j).length > 0 && !j.code));
+  return j?.found === true;
 }
 
 export async function registerKem(acc: UnifiedAccount, mlkemPublicKey: Uint8Array): Promise<string | null> {

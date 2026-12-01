@@ -22,6 +22,7 @@ export function SealForm({ presetHeir, presetLetter }: { presetHeir?: string; pr
   const [demo, setDemo] = useState<DemoGuardian[]>([]);
   const [gs, setGs] = useState<[string, string, string]>(["", "", ""]);
   const [pace, setPace] = useState("demo");
+  const [bequest, setBequest] = useState(true);
   const [busy, setBusy] = useState(false);
   const [step, setStep] = useState("");
   const [err, setErr] = useState("");
@@ -30,9 +31,12 @@ export function SealForm({ presetHeir, presetLetter }: { presetHeir?: string; pr
   useEffect(() => { if (presetHeir) setHeir(presetHeir); }, [presetHeir]);
   useEffect(() => {
     if (!heir.trim()) { setHeirStatus(""); return; }
-    const t = setTimeout(() => pqKeyOf(heir).then((r) => setHeirStatus(r.found ? "ok" : "no")), 400);
-    return () => clearTimeout(t);
-  }, [heir]);
+    let alive = true;
+    const check = () => pqKeyOf(heir).then((r) => { if (alive) setHeirStatus(r.found ? "ok" : "no"); });
+    const t = setTimeout(check, 400);
+    const poll = setInterval(() => { if (heirStatus !== "ok") check(); }, 4000); // the key may still be registering
+    return () => { alive = false; clearTimeout(t); clearInterval(poll); };
+  }, [heir, heirStatus]);
 
   const bytes = new TextEncoder().encode(letter).length;
   const p = PACES.find((x) => x.id === pace)!;
@@ -43,6 +47,7 @@ export function SealForm({ presetHeir, presetLetter }: { presetHeir?: string; pr
     setBusy(true); setErr("");
     try {
       const s = await sealNewEstate(owner.l, { letter, heirAddress: heir.trim(), guardianAddresses: gs, quietSeconds: p.quiet, graceSeconds: p.grace }, demo, setStep);
+      if (pace === "demo" && bequest) { setStep("Adding a demo bequest of 0.01 test QOR from the test treasury"); await fetch("/api/bequest", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ id: s.id }) }).catch(() => {}); }
       router.push(`/estate/${s.id}?sealed=${s.tx}`);
     } catch (e) { setErr((e as Error).message); setBusy(false); }
   }
@@ -80,6 +85,7 @@ export function SealForm({ presetHeir, presetLetter }: { presetHeir?: string; pr
         <p className="label">04 · Quiet time</p>
         <select aria-label="Quiet time" value={pace} onChange={(e) => setPace(e.target.value)}>{PACES.map((x) => <option key={x.id} value={x.id}>{x.label}</option>)}</select>
         {pace === "demo" && <p className="mt-2 text-sm text-warn">Demo pace is labelled on chain and in the app. Real estates use 30 days or more.</p>}
+        {pace === "demo" && <label className="mt-3 flex items-center gap-2 text-sm"><input type="checkbox" className="!w-auto" checked={bequest} onChange={(e) => setBequest(e.target.checked)} /> Add a demo bequest of 0.01 test QOR (paid by the test treasury, so the heir has something to claim)</label>}
       </div>
       <div className="card">
         <p className="label">05 · Review and sign</p>

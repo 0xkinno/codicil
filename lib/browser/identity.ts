@@ -7,7 +7,7 @@
 import { generateMnemonic, english } from "viem/accounts";
 import { deriveUnifiedAccount, type UnifiedAccount } from "@qorechain/sdk";
 import { deriveSealKeys, recipientOf, type SealKeyPair, type SealRecipient } from "@qorechain/qoreseal";
-import { balances, ensurePqcKey, registerKem } from "@/lib/chain/txs";
+import { balances, ensurePqcKey, kemRegistered, registerKem } from "@/lib/chain/txs";
 
 export type Slot = "owner" | "heir" | "guardian";
 export interface StoredIdentity { mnemonic: string; cosmos: string; evm: string; createdAt: string }
@@ -48,8 +48,13 @@ export async function enroll(l: Loaded, onStep: (s: string) => void): Promise<vo
   const have = async () => BigInt((await balances(l.acc.cosmos).catch(() => [])).find((b) => b.denom === "uqor")?.amount ?? "0");
   if ((await have()) < 400_000n) {
     onStep("Asking the faucet for test QOR");
-    const r = await fetch("/api/fund", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ address: l.acc.cosmos }) });
-    const j = await r.json();
+    let r: Response, j: any;
+    for (let attempt = 0; ; attempt++) {
+      r = await fetch("/api/fund", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ address: l.acc.cosmos }) });
+      j = await r.json();
+      if (r.ok || attempt >= 6 || !/slow down/.test(j.error ?? "")) break;
+      await sleep(5000);
+    }
     if (!r.ok) throw new Error(j.error ?? "funding failed");
     for (let i = 0; i < 20 && (await have()) < 400_000n; i++) await sleep(1500);
   }
@@ -58,5 +63,6 @@ export async function enroll(l: Loaded, onStep: (s: string) => void): Promise<vo
   await sleep(2500);
   onStep("Publishing your ML-KEM-1024 key");
   await registerKem(l.acc, l.seal.mlkemPublicKey);
+  for (let i = 0; i < 20 && !(await kemRegistered(l.acc.cosmos)); i++) await sleep(1500);
   onStep("Enrolled");
 }

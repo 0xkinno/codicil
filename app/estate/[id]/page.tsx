@@ -6,7 +6,9 @@ import type { Hex } from "viem";
 import { Ev } from "@/components/Ev";
 import { useIdentity } from "@/components/Identity";
 import { Timeline, fmtDur, useEstate, useNow } from "@/components/EstateBits";
-import { checkIn, rememberEstate } from "@/lib/browser/actions";
+import { checkIn, rememberEstate, localCard } from "@/lib/browser/actions";
+import { useEffect } from "react";
+import { qor1 } from "@/lib/chain/texts";
 import { explorerTx } from "@/lib/chain/reader";
 
 export default function EstatePage() {
@@ -28,6 +30,16 @@ export default function EstatePage() {
     try { const r = await checkIn(owner.l, id as Hex); setLog((x) => [{ what: "I'm here", tx: r.hash }, ...x]); }
     catch (e) { setMsg((e as Error).message); } finally { setBusy(false); }
   }
+
+  // an open page doubles as the watcher: once releasable, ask the demo guardians to post their pieces
+  useEffect(() => {
+    if (!snap || snap.state !== "releasable") return;
+    const card = localCard(qor1(snap.e.heir));
+    if (!card) return;
+    const go = () => fetch("/api/release", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ id, card }) }).catch(() => {});
+    go(); const h = setInterval(go, 20000);
+    return () => clearInterval(h);
+  }, [snap?.state, id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const remaining = snap ? snap.opens - now : 0;
   return (
