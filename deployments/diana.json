@@ -1,13 +1,13 @@
 {
   "network": "qorechain-diana",
   "evmChainId": 9800,
-  "contract": "0xe477c31f28a12c70d76493efb0e8830b41723bb6",
-  "deployTx": "0xb9bcc019499caeb303cbca1f8c9b6a70de560f414690389a2117b9e7ad6acf94",
-  "windowTx": "F886FBDB4670A14BED03EAD7424F9012045745B8AD1E7C71BB68B921B881AB4F",
+  "contract": "0xa0beabd5d170b426d6aa435bd11f3b8f58cbcfdd",
+  "deployTx": "0x99774b2edb8b5b8a00900e747bd7f631e2ac7e3677610ebebfc7f908611db12e",
+  "windowTx": null,
   "deployer": "0xB46F9d6581d5c696147Aa2bF249503A5f863798b",
   "deployerCosmos": "qor1k3he6evp6hrfv9r652ljf9gr5huxx7vtvptm9p",
   "fusd": "0x97143B771D34ddb9130b807b135Ae675A5a963CA",
-  "block": 11081365,
-  "gasUsed": "3889810",
-  "deployedAt": "2026-12-01T10:02:36.373Z"
+  "block": 11081905,
+  "gasUsed": "3798670",
+  "deployedAt": "2026-12-01T10:15:50.558Z"
 }

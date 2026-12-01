@@ -15,6 +15,14 @@
     "evm": "0xd06D9cE5F8fd835B33492eDb2147f97e93340351",
     "cosmos": "qor16pkeee0clkp4kv6f9mdjz3le06fngq63zpeyp3"
   },
+  "DEMO_GUARDIAN_2": {
+    "evm": "0xdfF49deCe4736330fE8fC35e2c9f38f6d173A0bD",
+    "cosmos": "qor1ml6fmm8ywd3npl50cd0ze8ec7mgh8g9ahkw09d"
+  },
+  "DEMO_GUARDIAN_3": {
+    "evm": "0x7A197cd967515246F408F35D6c29D788837C894d",
+    "cosmos": "qor10gvhekt829fydaqg7dwkc2wh3zphez2dfmlhp0"
+  },
   "KEEPER_OWNER": {
     "evm": "0xed1Da91177645099a01A011336Fd875aaC848e4D",
     "cosmos": "qor1a5w6jythv3gfngq6qyfndlv8t2kgfrjdkuy24s"

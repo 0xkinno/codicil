@@ -401,9 +401,9 @@ contract ReleaseTest is Base {
 
     function test_release_stores_shares_for_heir() public {
         release(id);
-        assertEq(c.releasedShareOf(id, 0), abi.encodePacked("share-", uint8(0)));
-        assertEq(c.releasedShareOf(id, 1), abi.encodePacked("share-", uint8(1)));
-        assertEq(c.releasedShareOf(id, 2).length, 0);
+        assertEq(c.releasedShareHashOf(id, 0), keccak256(abi.encodePacked("share-", uint8(0))));
+        assertEq(c.releasedShareHashOf(id, 1), keccak256(abi.encodePacked("share-", uint8(1))));
+        assertEq(c.releasedShareHashOf(id, 2), bytes32(0));
     }
 
     function test_release_one_guardian_absent_opens_on_time_L1() public {

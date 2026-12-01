@@ -4,7 +4,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync, chmodSync } from "n
 import { generateMnemonic, english } from "viem/accounts";
 import { deriveUnifiedAccount } from "@qorechain/sdk";
 
-const ROLES = ["TREASURY", "RELAYER", "DEPLOYER", "DEMO_GUARDIAN", "KEEPER_OWNER", "RECORDED_OWNER", "RECORDED_HEIR", "RECORDED_G1", "RECORDED_G2", "RECORDED_G3"] as const;
+const ROLES = ["TREASURY", "RELAYER", "DEPLOYER", "DEMO_GUARDIAN", "DEMO_GUARDIAN_2", "DEMO_GUARDIAN_3", "KEEPER_OWNER", "RECORDED_OWNER", "RECORDED_HEIR", "RECORDED_G1", "RECORDED_G2", "RECORDED_G3"] as const;
 const file = ".keys/mnemonics.json";
 mkdirSync(".keys", { recursive: true });
 const store: Record<string, string> = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : {};

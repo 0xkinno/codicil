@@ -81,7 +81,8 @@ contract CodicilEstate {
 
     mapping(bytes32 => Estate) internal _estates;
     mapping(bytes32 => mapping(address => uint256)) public bequestToken; // token 0 = native QOR
-    mapping(bytes32 => mapping(uint8 => bytes)) internal _releasedShare;
+    /// Only the hash is stored; the sealed share itself travels in the ShareReleased event (8 gas per byte instead of 22,100 per 32-byte slot).
+    mapping(bytes32 => mapping(uint8 => bytes32)) internal _releasedShareHash;
 
     uint256 private _lock = 1;
 
@@ -242,7 +243,7 @@ contract CodicilEstate {
         _verifyWith(key, _shareText(id, e, i, keccak256(sealedShare), expiry), guardianSig);
 
         e.sharesPosted |= bit;
-        _releasedShare[id][i] = sealedShare;
+        _releasedShareHash[id][i] = keccak256(sealedShare);
         emit ShareReleased(id, i, e.epoch, sealedShare);
         if (_popcount(e.sharesPosted) >= SHARES_NEEDED) {
             e.state = State.Released;
@@ -404,9 +405,10 @@ contract CodicilEstate {
         return _estates[id];
     }
 
-    function releasedShareOf(bytes32 id, uint8 i) external view returns (bytes memory) {
-        if (i > 2 || _estates[id].sharesPosted & (uint8(1) << i) == 0) return "";
-        return _releasedShare[id][i];
+    /// keccak256 of the share posted by guardian i in the current cycle, or zero. The heir reads the bytes from the event and checks this hash.
+    function releasedShareHashOf(bytes32 id, uint8 i) external view returns (bytes32) {
+        if (i > 2 || _estates[id].sharesPosted & (uint8(1) << i) == 0) return bytes32(0);
+        return _releasedShareHash[id][i];
     }
 
     function estateIdOf(address owner, bytes32 salt) external pure returns (bytes32) {
