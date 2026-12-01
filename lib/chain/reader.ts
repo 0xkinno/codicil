@@ -33,32 +33,32 @@ export const estateIdOf = (owner: string, salt: Hex) => read<Hex>("estateIdOf", 
 const sealedEvent = parseAbiItem("event Sealed(bytes32 indexed id, address indexed owner, address indexed heir, uint32 epoch, uint64 quiet, uint64 grace, bool demoPace, bytes bundle)");
 const amendedEvent = parseAbiItem("event Amended(bytes32 indexed id, uint32 epoch, bytes bundle)");
 
+/** The node refuses eth_getLogs ranges above about 10,000 blocks, so history is read in parallel chunks of 9,000. */
+const CHUNK = 9_000n;
+async function chunked<T>(fetchRange: (from: bigint, to: bigint) => Promise<T[]>): Promise<T[]> {
+  const latest = await publicClient.getBlockNumber();
+  const ranges: [bigint, bigint][] = [];
+  for (let from = DEPLOY_BLOCK; from <= latest; from += CHUNK) ranges.push([from, from + CHUNK - 1n > latest ? latest : from + CHUNK - 1n]);
+  const out: T[] = [];
+  for (let i = 0; i < ranges.length; i += 6) out.push(...(await Promise.all(ranges.slice(i, i + 6).map(([a, b]) => fetchRange(a, b)))).flat());
+  return out;
+}
+
 export interface SealedRow { id: Hex; owner: Hex; heir: Hex; block: bigint; tx: Hex; demoPace: boolean }
 
 /** Every estate ever sealed, from the public record. Block range is bounded to what the node serves per call. */
 export async function listSealed(): Promise<SealedRow[]> {
-  const latest = await publicClient.getBlockNumber();
-  const rows: SealedRow[] = [];
-  const step = 20_000n;
-  for (let from = DEPLOY_BLOCK; from <= latest; from += step) {
-    const to = from + step - 1n > latest ? latest : from + step - 1n;
-    const logs = await publicClient.getLogs({ address: CONTRACT, event: sealedEvent, fromBlock: from, toBlock: to });
-    for (const l of logs) rows.push({ id: l.args.id!, owner: l.args.owner!, heir: l.args.heir!, block: l.blockNumber!, tx: l.transactionHash!, demoPace: l.args.demoPace! });
-  }
-  return rows;
+  const logs = await chunked((from, to) => publicClient.getLogs({ address: CONTRACT, event: sealedEvent, fromBlock: from, toBlock: to }));
+  return logs.map((l) => ({ id: l.args.id!, owner: l.args.owner!, heir: l.args.heir!, block: l.blockNumber!, tx: l.transactionHash!, demoPace: l.args.demoPace! }));
 }
 
 export async function fetchBundle(id: Hex): Promise<Hex> {
-  const latest = await publicClient.getBlockNumber();
+  const [sealed, amended] = await Promise.all([
+    chunked((from, to) => publicClient.getLogs({ address: CONTRACT, event: sealedEvent, args: { id }, fromBlock: from, toBlock: to })),
+    chunked((from, to) => publicClient.getLogs({ address: CONTRACT, event: amendedEvent, args: { id }, fromBlock: from, toBlock: to })),
+  ]);
   let best: { block: bigint; bundle: Hex } | null = null;
-  for (let from = DEPLOY_BLOCK; from <= latest; from += 20_000n) {
-    const to = from + 19_999n > latest ? latest : from + 19_999n;
-    const [s, a] = await Promise.all([
-      publicClient.getLogs({ address: CONTRACT, event: sealedEvent, args: { id }, fromBlock: from, toBlock: to }),
-      publicClient.getLogs({ address: CONTRACT, event: amendedEvent, args: { id }, fromBlock: from, toBlock: to }),
-    ]);
-    for (const l of [...s, ...a]) if (!best || l.blockNumber! >= best.block) best = { block: l.blockNumber!, bundle: (l.args as any).bundle as Hex };
-  }
+  for (const l of [...sealed, ...amended]) if (!best || l.blockNumber! >= best.block) best = { block: l.blockNumber!, bundle: (l.args as any).bundle as Hex };
   if (!best) throw new Error("no sealed bundle found for this estate");
   return best.bundle;
 }
@@ -69,13 +69,9 @@ export const explorerAddr = (a: string) => `https://explore.qore.network/address
 const shareEvent = parseAbiItem("event ShareReleased(bytes32 indexed id, uint8 guardian, uint32 epoch, bytes sealedShare)");
 /** The sealed-to-heir shares posted in the current cycle, read from events and checked against the hash the contract kept. */
 export async function fetchShares(id: Hex): Promise<{ index: 0 | 1 | 2; envelope: Uint8Array }[]> {
-  const latest = await publicClient.getBlockNumber();
+  const logs = await chunked((from, to) => publicClient.getLogs({ address: CONTRACT, event: shareEvent, args: { id }, fromBlock: from, toBlock: to }));
   const found = new Map<number, Hex>();
-  for (let from = DEPLOY_BLOCK; from <= latest; from += 20_000n) {
-    const to = from + 19_999n > latest ? latest : from + 19_999n;
-    const logs = await publicClient.getLogs({ address: CONTRACT, event: shareEvent, args: { id }, fromBlock: from, toBlock: to });
-    for (const l of logs) found.set(Number(l.args.guardian), l.args.sealedShare as Hex);
-  }
+  for (const l of logs) found.set(Number(l.args.guardian), l.args.sealedShare as Hex);
   const { keccak256 } = await import("viem");
   const out: { index: 0 | 1 | 2; envelope: Uint8Array }[] = [];
   for (const [i, bytes] of found) {
