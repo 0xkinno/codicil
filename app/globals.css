@@ -33,6 +33,7 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing:
 .btn-primary:hover { transform: translateY(-1px); }
 .btn-ghost { border: 1px solid rgb(23 22 28 / .22); background: transparent; color: #17161c; }
 .btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+.card, .card li { overflow-wrap: anywhere; }
 .card { background: #e9e6df; border-radius: 20px; border: 1px solid rgb(23 22 28 / .1); padding: 1.5rem; position: relative; }
 .glow { background: linear-gradient(90deg, #7c4dff, #2ed3b7); }
 .glowcard::before { content: ""; position: absolute; inset: 0; border-radius: 20px; opacity: 0; pointer-events: none; transition: opacity .2s;
