@@ -15,6 +15,11 @@
     "probe:blocktime": "tsx scripts/probe/blocktime.ts",
     "probe:cors": "tsx scripts/probe/cors.ts",
     "findings": "tsx scripts/findings.ts",
+    "verify": "tsx scripts/verify.ts",
+    "proof": "tsx scripts/proof-summary.ts",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
@@ -51,5 +56,8 @@
     "tsx": "^4.19.0",
     "typescript": "^5.6.3",
     "vitest": "^3.0.0"
+  },
+  "engines": {
+    "node": "22.x"
   }
 }
