@@ -1,6 +1,6 @@
 {
   "site": "https://codicil-ivory.vercel.app",
-  "ranAt": "2026-12-01T11:01:20.802Z",
+  "ranAt": "2026-12-01T11:04:39.416Z",
   "results": [
     {
       "viewport": "1440x900",
@@ -152,7 +152,7 @@
       "hscroll": false,
       "overlap": false,
       "buttons": 5,
-      "smallButtons": 1
+      "smallButtons": 0
     },
     {
       "viewport": "834x1194",
@@ -160,7 +160,7 @@
       "hscroll": false,
       "overlap": false,
       "buttons": 4,
-      "smallButtons": 1
+      "smallButtons": 0
     },
     {
       "viewport": "834x1194",
@@ -168,7 +168,7 @@
       "hscroll": false,
       "overlap": false,
       "buttons": 4,
-      "smallButtons": 1
+      "smallButtons": 0
     },
     {
       "viewport": "834x1194",
@@ -176,7 +176,7 @@
       "hscroll": false,
       "overlap": false,
       "buttons": 2,
-      "smallButtons": 1
+      "smallButtons": 0
     },
     {
       "viewport": "834x1194",
@@ -184,7 +184,7 @@
       "hscroll": false,
       "overlap": false,
       "buttons": 2,
-      "smallButtons": 1
+      "smallButtons": 0
     },
     {
       "viewport": "834x1194",
@@ -192,345 +192,152 @@
       "hscroll": false,
       "overlap": false,
       "buttons": 2,
-      "smallButtons": 1
+      "smallButtons": 0
     },
     {
       "viewport": "390x844",
       "path": "/",
       "hscroll": false,
       "overlap": false,
-      "buttons": 5,
-      "smallButtons": 1
+      "buttons": 4,
+      "smallButtons": 0
     },
     {
       "viewport": "390x844",
       "path": "/family",
       "hscroll": false,
       "overlap": false,
-      "buttons": 4,
-      "smallButtons": 1
+      "buttons": 3,
+      "smallButtons": 0
     },
     {
       "viewport": "390x844",
       "path": "/seal",
       "hscroll": false,
       "overlap": false,
-      "buttons": 4,
-      "smallButtons": 1
+      "buttons": 3,
+      "smallButtons": 0
     },
     {
       "viewport": "390x844",
       "path": "/lab",
       "hscroll": false,
       "overlap": false,
-      "buttons": 2,
-      "smallButtons": 1
+      "buttons": 1,
+      "smallButtons": 0
     },
     {
       "viewport": "390x844",
       "path": "/proof",
       "hscroll": false,
       "overlap": false,
-      "buttons": 2,
-      "smallButtons": 1
+      "buttons": 1,
+      "smallButtons": 0
     },
     {
       "viewport": "390x844",
       "path": "/docs",
       "hscroll": false,
       "overlap": false,
-      "buttons": 2,
-      "smallButtons": 1
+      "buttons": 1,
+      "smallButtons": 0
     },
     {
       "viewport": "412x915",
       "path": "/",
       "hscroll": false,
       "overlap": false,
-      "buttons": 5,
-      "smallButtons": 1
+      "buttons": 4,
+      "smallButtons": 0
     },
     {
       "viewport": "412x915",
       "path": "/family",
       "hscroll": false,
       "overlap": false,
-      "buttons": 4,
-      "smallButtons": 1
+      "buttons": 3,
+      "smallButtons": 0
     },
     {
       "viewport": "412x915",
       "path": "/seal",
       "hscroll": false,
       "overlap": false,
-      "buttons": 4,
-      "smallButtons": 1
+      "buttons": 3,
+      "smallButtons": 0
     },
     {
       "viewport": "412x915",
       "path": "/lab",
       "hscroll": false,
       "overlap": false,
-      "buttons": 2,
-      "smallButtons": 1
+      "buttons": 1,
+      "smallButtons": 0
     },
     {
       "viewport": "412x915",
       "path": "/proof",
       "hscroll": false,
       "overlap": false,
-      "buttons": 2,
-      "smallButtons": 1
+      "buttons": 1,
+      "smallButtons": 0
     },
     {
       "viewport": "412x915",
       "path": "/docs",
       "hscroll": false,
       "overlap": false,
-      "buttons": 2,
-      "smallButtons": 1
+      "buttons": 1,
+      "smallButtons": 0
     },
     {
       "viewport": "360x740",
       "path": "/",
       "hscroll": false,
       "overlap": false,
-      "buttons": 5,
-      "smallButtons": 1
+      "buttons": 4,
+      "smallButtons": 0
     },
     {
       "viewport": "360x740",
       "path": "/family",
       "hscroll": false,
       "overlap": false,
-      "buttons": 4,
-      "smallButtons": 1
+      "buttons": 3,
+      "smallButtons": 0
     },
     {
       "viewport": "360x740",
       "path": "/seal",
       "hscroll": false,
       "overlap": false,
-      "buttons": 4,
-      "smallButtons": 1
+      "buttons": 3,
+      "smallButtons": 0
     },
     {
       "viewport": "360x740",
       "path": "/lab",
       "hscroll": false,
       "overlap": false,
-      "buttons": 2,
-      "smallButtons": 1
+      "buttons": 1,
+      "smallButtons": 0
     },
     {
       "viewport": "360x740",
       "path": "/proof",
       "hscroll": false,
       "overlap": false,
-      "buttons": 2,
-      "smallButtons": 1
+      "buttons": 1,
+      "smallButtons": 0
     },
     {
       "viewport": "360x740",
       "path": "/docs",
       "hscroll": false,
       "overlap": false,
-      "buttons": 2,
-      "smallButtons": 1
+      "buttons": 1,
+      "smallButtons": 0
     }
   ],
-  "failures": [
-    {
-      "viewport": "834x1194",
-      "path": "/",
-      "hscroll": false,
-      "overlap": false,
-      "buttons": 5,
-      "smallButtons": 1
-    },
-    {
-      "viewport": "834x1194",
-      "path": "/family",
-      "hscroll": false,
-      "overlap": false,
-      "buttons": 4,
-      "smallButtons": 1
-    },
-    {
-      "viewport": "834x1194",
-      "path": "/seal",
-      "hscroll": false,
-      "overlap": false,
-      "buttons": 4,
-      "smallButtons": 1
-    },
-    {
-      "viewport": "834x1194",
-      "path": "/lab",
-      "hscroll": false,
-      "overlap": false,
-      "buttons": 2,
-      "smallButtons": 1
-    },
-    {
-      "viewport": "834x1194",
-      "path": "/proof",
-      "hscroll": false,
-      "overlap": false,
-      "buttons": 2,
-      "smallButtons": 1
-    },
-    {
-      "viewport": "834x1194",
-      "path": "/docs",
-      "hscroll": false,
-      "overlap": false,
-      "buttons": 2,
-      "smallButtons": 1
-    },
-    {
-      "viewport": "390x844",
-      "path": "/",
-      "hscroll": false,
-      "overlap": false,
-      "buttons": 5,
-      "smallButtons": 1
-    },
-    {
-      "viewport": "390x844",
-      "path": "/family",
-      "hscroll": false,
-      "overlap": false,
-      "buttons": 4,
-      "smallButtons": 1
-    },
-    {
-      "viewport": "390x844",
-      "path": "/seal",
-      "hscroll": false,
-      "overlap": false,
-      "buttons": 4,
-      "smallButtons": 1
-    },
-    {
-      "viewport": "390x844",
-      "path": "/lab",
-      "hscroll": false,
-      "overlap": false,
-      "buttons": 2,
-      "smallButtons": 1
-    },
-    {
-      "viewport": "390x844",
-      "path": "/proof",
-      "hscroll": false,
-      "overlap": false,
-      "buttons": 2,
-      "smallButtons": 1
-    },
-    {
-      "viewport": "390x844",
-      "path": "/docs",
-      "hscroll": false,
-      "overlap": false,
-      "buttons": 2,
-      "smallButtons": 1
-    },
-    {
-      "viewport": "412x915",
-      "path": "/",
-      "hscroll": false,
-      "overlap": false,
-      "buttons": 5,
-      "smallButtons": 1
-    },
-    {
-      "viewport": "412x915",
-      "path": "/family",
-      "hscroll": false,
-      "overlap": false,
-      "buttons": 4,
-      "smallButtons": 1
-    },
-    {
-      "viewport": "412x915",
-      "path": "/seal",
-      "hscroll": false,
-      "overlap": false,
-      "buttons": 4,
-      "smallButtons": 1
-    },
-    {
-      "viewport": "412x915",
-      "path": "/lab",
-      "hscroll": false,
-      "overlap": false,
-      "buttons": 2,
-      "smallButtons": 1
-    },
-    {
-      "viewport": "412x915",
-      "path": "/proof",
-      "hscroll": false,
-      "overlap": false,
-      "buttons": 2,
-      "smallButtons": 1
-    },
-    {
-      "viewport": "412x915",
-      "path": "/docs",
-      "hscroll": false,
-      "overlap": false,
-      "buttons": 2,
-      "smallButtons": 1
-    },
-    {
-      "viewport": "360x740",
-      "path": "/",
-      "hscroll": false,
-      "overlap": false,
-      "buttons": 5,
-      "smallButtons": 1
-    },
-    {
-      "viewport": "360x740",
-      "path": "/family",
-      "hscroll": false,
-      "overlap": false,
-      "buttons": 4,
-      "smallButtons": 1
-    },
-    {
-      "viewport": "360x740",
-      "path": "/seal",
-      "hscroll": false,
-      "overlap": false,
-      "buttons": 4,
-      "smallButtons": 1
-    },
-    {
-      "viewport": "360x740",
-      "path": "/lab",
-      "hscroll": false,
-      "overlap": false,
-      "buttons": 2,
-      "smallButtons": 1
-    },
-    {
-      "viewport": "360x740",
-      "path": "/proof",
-      "hscroll": false,
-      "overlap": false,
-      "buttons": 2,
-      "smallButtons": 1
-    },
-    {
-      "viewport": "360x740",
-      "path": "/docs",
-      "hscroll": false,
-      "overlap": false,
-      "buttons": 2,
-      "smallButtons": 1
-    }
-  ]
+  "failures": []
 }
