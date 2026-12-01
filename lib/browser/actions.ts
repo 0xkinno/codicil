@@ -5,7 +5,7 @@ import { sealEstate, encodeBundle } from "@/lib/crypto/estate";
 import { stringify } from "@/lib/json";
 import { makeCard, recipientFromCard } from "@/lib/chain/recipients";
 import { pqKeyOf } from "@/lib/chain/pqkey";
-import { sealText, termsHash, signText, checkInText, type TermsIn } from "@/lib/chain/texts";
+import { sealText, termsHash, checkInText, type TermsIn } from "@/lib/chain/texts";
 import { CHAIN_ID, CONTRACT, estateIdOf, getEstate } from "@/lib/chain/reader";
 import type { Loaded } from "./identity";
 
@@ -83,8 +83,8 @@ export async function sealNewEstate(l: Loaded, plan: SealPlan, demo: DemoGuardia
   const t: TermsIn = { heir: heir.evm!, guardians: gk.map((g) => g.evm!) as [string, string, string], quietSeconds: plan.quietSeconds, graceSeconds: plan.graceSeconds, bundle: bytes };
   const th = termsHash(t, heir.keyHash!, gk.map((g) => g.keyHash!) as [Hex, Hex, Hex]);
   const nonce = 1, expiry = Math.floor(Date.now() / 1000) + 3600;
-  onStep("Signing the terms with your ML-DSA-87 key");
-  const sig = signText(CHAIN_ID, l.acc.pqc.secretKey, sealText({ contract: CONTRACT }, id, l.acc.evm, t, th, nonce, expiry));
+  onStep(l.mode === "qorex" ? "Approve the terms in QoreX (you will see every line)" : "Signing the terms with your ML-DSA-87 key");
+  const sig = await l.signText(sealText({ contract: CONTRACT }, id, l.acc.evm, t, th, nonce, expiry));
   onStep("Sending to QoreChain (the relayer pays gas and cannot change anything)");
   const r = await relayCall("seal", [salt, l.acc.evm, { heir: t.heir, guardians: t.guardians, quietSeconds: BigInt(t.quietSeconds), graceSeconds: BigInt(t.graceSeconds), bundle: t.bundle }, BigInt(nonce), BigInt(expiry), sig]);
   rememberEstate(id, salt);
@@ -94,7 +94,7 @@ export async function sealNewEstate(l: Loaded, plan: SealPlan, demo: DemoGuardia
 export async function checkIn(l: Loaded, id: Hex): Promise<RelayResult> {
   const e = await getEstate(id);
   const nonce = Number(e.ownerNonce) + 1, expiry = Math.floor(Date.now() / 1000) + 3600;
-  const sig = signText(CHAIN_ID, l.acc.pqc.secretKey, checkInText({ contract: CONTRACT }, id, e.epoch, l.acc.evm, nonce, expiry));
+  const sig = await l.signText(checkInText({ contract: CONTRACT }, id, e.epoch, l.acc.evm, nonce, expiry));
   return relayCall("checkIn", [id, BigInt(nonce), BigInt(expiry), sig]);
 }
 

@@ -49,6 +49,7 @@ qor1qg39ucjcpgwfn0jqclu7kjrvss76w0d2atwsww
 **Kits and SDKs used (tick only these):**
 - QoreChain SDK: TypeScript
 - QoreSign: TypeScript
+- QoreX integrations: the TypeScript entry for the QoreX types package (`@qorechain/qorex-types`)
 - QoreSeal: TypeScript
 
 Do not tick the others: the code does not import them.

@@ -31,5 +31,5 @@ See `docs/proof/attacks.json` and the `/lab` page. Each chain attack has a trans
 7. **Browser storage.** Identities are stored in the browser's local storage for this demo, with a backup file. A person who loses it loses access. The seed is the key.
 8. **Testnet only.** The contract is unaudited by a third party. The QoreChain AI audit is a second look, not a formal audit.
 9. **The web app is served by us.** A hostile web server could ship hostile code. The open source repository and the daily verify job let anyone check the deployed contract and the public record without trusting the site.
-10. **No QoreX wallet signing in this build.** Owners, heirs and guardians sign with an ML-DSA-87 key held in their own browser. The contract already accepts QoreSign message signatures, so a wallet path can be added without a contract change.
+10. **QoreX wallet signing depends on the wallet build.** An owner may sign through QoreX `signArbitrary`; the site probes it with one readable sign-in message and checks the signature against the key registered on chain. Builds that refuse message signing cannot be used for this, and heirs and guardians sign with browser keys because a site cannot register encryption keys in the wallet.
 11. **The sealing construction is pending external review** by its authors before 1.0.
