@@ -20,6 +20,7 @@ export async function POST(req: Request) {
     const msg = (e as Error).message ?? String(e);
     const reason = /NotQuietYet|BadPqcSignature|NoPqcKey|KeyNotProven|HeirKeyChanged|StaleEpoch|NonceUsed|Expired|AlreadyHeld|AlreadyPosted|WrongState|BadParams|NothingToClaim/.exec(msg)?.[0];
     await count(`refused.${reason ?? "other"}`);
-    return NextResponse.json({ error: reason ? `the contract refused: ${reason}` : msg.slice(0, 300), reason }, { status: 422 });
+    const raced = !reason && /reverted/.test(msg);
+    return NextResponse.json({ error: reason ? `the contract refused: ${reason}` : raced ? "The estate changed state while this was being sent (for example it was just released), so the contract refused it. Refresh and look at the current state." : msg.slice(0, 300), reason }, { status: 422 });
   }
 }
