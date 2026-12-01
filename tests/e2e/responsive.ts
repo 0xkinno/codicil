@@ -14,17 +14,18 @@ for (const [w, h] of VIEWPORTS) {
   for (const path of PAGES) {
     await page.goto(SITE + path, { waitUntil: "networkidle", timeout: 60000 }).catch(() => {});
     await page.waitForTimeout(600);
-    const m = await page.evaluate(() => {
-      const doc = document.documentElement;
-      const hscroll = doc.scrollWidth > window.innerWidth + 1;
-      const rects = (sel: string) => Array.from(document.querySelectorAll(sel)).map((e) => (e as HTMLElement).getBoundingClientRect());
-      const hero = document.querySelector("h1")?.getBoundingClientRect();
-      const img = document.querySelector("img[alt^='A letter']")?.getBoundingClientRect();
-      const overlap = hero && img ? !(hero.right <= img.left || img.right <= hero.left || hero.bottom <= img.top || img.bottom <= hero.top) : false;
-      const btns = rects("a.btn, button.btn").filter((r) => r.width > 0);
-      const small = btns.filter((r) => r.height < 44 - 0.5 && window.innerWidth < 900).length;
-      return { hscroll, overlap, buttons: btns.length, smallButtons: small };
-    });
+    const m = await page.evaluate(`(() => {
+      var doc = document.documentElement;
+      var hscroll = doc.scrollWidth > window.innerWidth + 1;
+      var h1 = document.querySelector("h1");
+      var hero = h1 ? h1.getBoundingClientRect() : null;
+      var imgEl = document.querySelector("img[alt^='A letter']");
+      var img = imgEl ? imgEl.getBoundingClientRect() : null;
+      var overlap = hero && img ? !(hero.right <= img.left || img.right <= hero.left || hero.bottom <= img.top || img.bottom <= hero.top) : false;
+      var btns = Array.prototype.slice.call(document.querySelectorAll("a.btn, button.btn")).map(function (e) { return e.getBoundingClientRect(); }).filter(function (r) { return r.width > 0; });
+      var small = btns.filter(function (r) { return r.height < 43.5 && window.innerWidth < 900; }).length;
+      return { hscroll: hscroll, overlap: overlap, buttons: btns.length, smallButtons: small };
+    })()`) as any;
     results.push({ viewport: `${w}x${h}`, path, ...m });
     if (path === "/") await page.screenshot({ path: `docs/screens/qa/landing-${w}x${h}.png` });
   }

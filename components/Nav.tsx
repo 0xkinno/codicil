@@ -20,11 +20,11 @@ export function Nav() {
           {links.map(([t, h]) => <Link key={h} href={h} className="text-sm text-ink-2 hover:text-ink">{t}</Link>)}
         </div>
         <div className="flex items-center gap-2">
-          <Link href="/family" className="btn btn-ghost hidden sm:inline-flex" style={{ minHeight: 36 }}>
+          <Link href="/family" className="btn btn-ghost !hidden sm:!inline-flex">
             {id ? (<><span className="dot" style={{ background: "#1f8a5b" }} /><span className="font-mono text-xs">{shortAddr(id.cosmos)}</span></>) : "Connect"}
           </Link>
           {id && (
-            <button className="btn btn-ghost" style={{ minHeight: 36, minWidth: 44, padding: 0 }} aria-label="Disconnect this browser identity" onClick={() => { clearIdentity("owner"); }}>
+            <button className="btn btn-ghost" style={{ minWidth: 44, padding: 0 }} aria-label="Disconnect this browser identity" onClick={() => { clearIdentity("owner"); }}>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M12 3v9" /><path d="M6.4 6.6a8 8 0 1 0 11.2 0" /></svg>
             </button>
           )}
