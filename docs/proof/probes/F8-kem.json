@@ -1,0 +1,13 @@
+{
+  "probe": "F8-kem",
+  "ranAt": "2026-12-01T15:34:51.745Z",
+  "endpoints": {
+    "EVM": "https://evm-testnet.qore.host",
+    "REST": "https://api-testnet.qore.host",
+    "RPC": "https://rpc-testnet.qore.host"
+  },
+  "question": "MsgRegisterKEMKey then fetchKemKey: round trip and time to visibility.",
+  "tx": "2E571F0BE290A67B519DD85D0FF7F3D06F6A43DD080531BCD19188ECA5C51B4B",
+  "msToTxConfirmed": 3352,
+  "msToVisibleOnRest": 3472
+}

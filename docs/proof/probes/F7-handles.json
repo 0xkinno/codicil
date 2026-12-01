@@ -1,0 +1,12 @@
+{
+  "probe": "F7-handles",
+  "ranAt": "2026-12-01T15:34:51.745Z",
+  "endpoints": {
+    "EVM": "https://evm-testnet.qore.host",
+    "REST": "https://api-testnet.qore.host",
+    "RPC": "https://rpc-testnet.qore.host"
+  },
+  "question": "Does @qorechain/handles resolve and verify a real QoreX handle on testnet?",
+  "status": "not run",
+  "reason": "The HandleClient needs the registry base URL and the pinned registry public key, and no registered handle was available to test. The recipient is named by qor1 address instead."
+}

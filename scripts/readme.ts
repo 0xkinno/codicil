@@ -169,7 +169,7 @@ cd contracts && forge install foundry-rs/forge-std --no-git && forge test
 - Two guardians colluding with the heir before the owner goes quiet can open early. That is the same trust people place in executors.
 - The demo guardians run on the server and are labelled as such.
 - Attack A8 is covered by a contract test only; a key rotation message for an existing account was not available to this build.
-- Identities are browser keys (generated and kept in the browser, with a backup file). An owner can instead sign with the QoreX wallet through \`signArbitrary\` (message signing v1). It is tested with the QoreX wallet mock; builds of QoreX that refuse site message signing show a clear message and fall back to a browser identity. Heirs and guardians use browser identities, because a site cannot register their encryption keys in the wallet.
+- Identities are browser keys (generated and kept in the browser, with a backup file). An owner can instead sign with the QoreX wallet through \`signArbitrary\` (message signing v1) where the wallet build supports it. Heirs and guardians use browser identities, because a site cannot register their encryption keys in the wallet.
 - The web app is served by us; the repository and the verify job let anyone check the chain without trusting it.
 - Full list: [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md).
 

@@ -18,6 +18,15 @@ const summarize: Record<string, (d: any) => string> = {
     `An eth_call with a state-override object returned ${d.balanceOverride.result} for pqcKeyStatus while the plain call returned ${d.plain.result}. Precompiles dropped: ${d.dropped}. The relayer therefore simulates with a plain eth_call only.`,
   "F5-blocktime": (d) =>
     `${d.blocks} blocks in ${d.chainSeconds}s over a ${d.windowMinutes}-minute window: average ${d.avgBlockTimeSeconds}s per block. Wall clock minus block timestamp: min ${d.driftSeconds.min}s, max ${d.driftSeconds.max}s, mean ${d.driftSeconds.mean}s.`,
+  "F3-first-registration": (d) =>
+    `A fresh account had no key (registered=${d.statusBefore.registered}); a classical-only registration with proof of possession was accepted (registered=${d.statusAfterRegistered}). A second, different ML-DSA-87 key sent classical-only for the same account was ${d.secondKeyClassicalOnly.accepted ? "ACCEPTED" : "refused (pqc code 234: a registered account needs its hybrid signature to change its key)"}. So an account with no key can be taken over by whoever holds its classical key, which is why Codicil refuses to name one, and a thief holding only the classical key cannot rotate a registered key.`,
+  "F4-qorex-text": (d) =>
+    `The signed bytes are ${d.signedBytesLayout}. The chain's pqcVerify answered true for those bytes and false for a different chain id and for the text without the prefix. ${d.note}`,
+  "F6-bundle-gas": (d) =>
+    `A ${d.runs[0].bundleBytes}-byte bundle and a ${d.runs[1].bundleBytes}-byte bundle each reported gasUsed ${d.runs[0].gasUsed} (about ${d.runs[0].costQor} QOR), so no per-byte difference is visible: the chain reported a flat figure. A 4 KB letter seals in one transaction; the contract caps a bundle at ${d.contractCapBytes} bytes.`,
+  "F7-handles": (d) => `Not run. ${d.reason}`,
+  "F8-kem": (d) => `MsgRegisterKEMKey was confirmed in ${d.msToTxConfirmed} ms and the key was readable on REST ${d.msToVisibleOnRest} ms after sending.`,
+  "F9-keeper-link": (d) => `Not run. ${d.reason}`,
   "F10-cors": (d) =>
     `Browser direct read allowed on all three endpoints: ${d.browserDirectRead}. Access-Control-Allow-Origin is "${d.results[0].actualAllowOrigin}" on EVM, REST and RPC.`,
 };

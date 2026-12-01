@@ -1,0 +1,15 @@
+{
+  "probe": "F4-qorex-text",
+  "ranAt": "2026-12-01T15:34:21.149Z",
+  "endpoints": {
+    "EVM": "https://evm-testnet.qore.host",
+    "REST": "https://api-testnet.qore.host",
+    "RPC": "https://rpc-testnet.qore.host"
+  },
+  "question": "Which exact bytes are signed by message signing v1, and does the chain's pqcVerify accept them?",
+  "signedBytesLayout": "\"qorechain-msg-v1|\" + chainId + \"|\" + text",
+  "pqcVerifyRightBytes": "0x0000000000000000000000000000000000000000000000000000000000000001",
+  "pqcVerifyWrongChainId": "0x0000000000000000000000000000000000000000000000000000000000000000",
+  "pqcVerifyTextWithoutPrefix": "0x0000000000000000000000000000000000000000000000000000000000000000",
+  "note": "Also exercised end to end: seal and check-in signatures made through QoreSign message signing were accepted by CodicilEstate on diana. The 4096-byte limit and the reserved prefix refusal belong to the wallet and were not exercised here."
+}

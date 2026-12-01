@@ -1,0 +1,29 @@
+{
+  "probe": "F6-bundle-gas",
+  "ranAt": "2026-12-01T15:34:40.551Z",
+  "endpoints": {
+    "EVM": "https://evm-testnet.qore.host",
+    "REST": "https://api-testnet.qore.host",
+    "RPC": "https://rpc-testnet.qore.host"
+  },
+  "question": "Gas per byte of the sealed bundle, and the largest bundle that fits one transaction.",
+  "runs": [
+    {
+      "letterBytes": 11,
+      "bundleBytes": 8859,
+      "gasUsed": "1500000",
+      "costQor": 0.1515,
+      "tx": "0x4f9e94cc8383492fe6db8a64998d798332a7b7cf088fcc34075b7e367fed9160"
+    },
+    {
+      "letterBytes": 4096,
+      "bundleBytes": 12944,
+      "gasUsed": "1500000",
+      "costQor": 0.1515,
+      "tx": "0x947fc3f28d2ef32d334146795cb745f351b818f3b02adcd1cf3a56f976e6ca6f"
+    }
+  ],
+  "gasPerExtraByte": 0,
+  "contractCapBytes": 32768,
+  "fitsInOneTx": "a 4 KB letter (about 13 KB bundle) sealed in one transaction"
+}

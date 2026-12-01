@@ -1,0 +1,21 @@
+{
+  "probe": "F3-first-registration",
+  "ranAt": "2026-12-01T15:34:19.902Z",
+  "endpoints": {
+    "EVM": "https://evm-testnet.qore.host",
+    "REST": "https://api-testnet.qore.host",
+    "RPC": "https://rpc-testnet.qore.host"
+  },
+  "question": "Can an account with no ML-DSA key have one registered by a classical-only transaction? What happens to a second key afterwards?",
+  "account": "qor1kl9q4tzkjg3pxh4slft6znsr8ajdn5yj7pr2p2",
+  "statusBefore": {
+    "registered": false
+  },
+  "firstRegistrationTx": "AAC1E4A0D258ABAB3DCA699AFCD1FCE5AD3C582C31DFED8BE4A72F3CF6BF341E",
+  "statusAfterRegistered": true,
+  "secondKeyClassicalOnly": {
+    "accepted": false,
+    "error": "Broadcasting transaction failed with code 234 (codespace: pqc). Log: account qor1kl9q4tzkjg3pxh4slft6znsr8ajdn5yj7pr2p2 has a registered PQC key; register and migrate need its hybrid signature: PQC key maintenance from a keyed account needs the hybrid signature"
+  },
+  "consequence": "Heir and guardian keys are pinned by hash at seal time, and an account with no proven ML-DSA-87 key cannot be named."
+}

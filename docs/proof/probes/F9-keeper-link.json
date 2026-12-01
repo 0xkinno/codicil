@@ -1,0 +1,12 @@
+{
+  "probe": "F9-keeper-link",
+  "ranAt": "2026-12-01T15:34:51.745Z",
+  "endpoints": {
+    "EVM": "https://evm-testnet.qore.host",
+    "REST": "https://api-testnet.qore.host",
+    "RPC": "https://rpc-testnet.qore.host"
+  },
+  "question": "Does a linked agent key with one allowed EVM call refuse any other selector?",
+  "status": "not run",
+  "reason": "The optional Keeper guardian was not built, so no agent key was linked."
+}
