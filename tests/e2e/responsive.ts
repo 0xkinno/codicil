@@ -1,12 +1,12 @@
 // Responsive QA against a running site. Usage: SITE_URL=https://... npx tsx tests/e2e/responsive.ts
-import { chromium } from "playwright";
+import { chromium } from "playwright-core";
 import { mkdirSync, writeFileSync } from "node:fs";
 
 const SITE = process.env.SITE_URL ?? "http://localhost:3000";
 const VIEWPORTS = [[1440, 900], [1280, 800], [1024, 768], [834, 1194], [390, 844], [412, 915], [360, 740]] as const;
 const PAGES = ["/", "/family", "/seal", "/lab", "/proof", "/docs"];
 const results: any[] = [];
-const browser = await chromium.launch();
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH ?? "/opt/pw-browsers/chromium", args: ["--no-sandbox"] });
 mkdirSync("docs/screens/qa", { recursive: true });
 for (const [w, h] of VIEWPORTS) {
   const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1 });

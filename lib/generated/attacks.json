@@ -1,1 +1,237 @@
-{"attempts":0,"opened":0,"rows":[]}
+{
+  "network": "qorechain-diana",
+  "ranAt": "2026-12-01T10:38:26.212Z",
+  "attempts": 13,
+  "opened": 0,
+  "rows": [
+    {
+      "id": "A1",
+      "title": "The heir opens the letter before release, using K_heir",
+      "stoppedBy": "Cryptography: the content key needs K_release as well",
+      "kind": "transcript",
+      "opened": false,
+      "detail": "K_heir opened from the public record with the heir's own keys; 50 guesses of K_release, 0 decrypted the letter",
+      "at": "2026-12-01T10:34:07.293Z"
+    },
+    {
+      "id": "A2",
+      "title": "All three guardians pool their pieces",
+      "stoppedBy": "Cryptography: K_release alone cannot derive the content key without K_heir",
+      "kind": "transcript",
+      "opened": false,
+      "detail": "three shares combined into a 32-byte K_release; 50 guesses of K_heir, 0 decrypted the letter",
+      "at": "2026-12-01T10:34:07.308Z"
+    },
+    {
+      "id": "A13",
+      "title": "Q-Day replay: the attacker holds the heir's X25519 secret and every envelope on the public record",
+      "stoppedBy": "ML-KEM-1024 half of the hybrid seal holds",
+      "kind": "transcript",
+      "opened": false,
+      "detail": "simulation of a broken classical half; 20 open attempts across the real envelopes, 0 succeeded",
+      "at": "2026-12-01T10:34:07.310Z"
+    },
+    {
+      "id": "A8",
+      "title": "The heir's key is rotated by a thief after sealing, then claim",
+      "stoppedBy": "Contract HeirKeyChanged (pinned key hash)",
+      "kind": "contract-test",
+      "opened": false,
+      "detail": "forge test test_claim_heir_key_rotated_reverts_A8 passes. Not reproduced on diana: a key rotation message for an existing account was not available to this build.",
+      "at": "2026-12-01T10:34:07.310Z"
+    },
+    {
+      "id": "A7",
+      "title": "Name an heir whose account has no ML-DSA key (takeover-able)",
+      "stoppedBy": "Contract NoPqcKey at seal",
+      "kind": "chain",
+      "refusal": "NoPqcKey",
+      "tx": "0x0dff3e15eef1244b46f4afa920b535c2e4128c177cd0caf6ce1b7266638cab28",
+      "reverted": true,
+      "opened": false,
+      "detail": "refused as expected",
+      "at": "2026-12-01T10:34:09.710Z"
+    },
+    {
+      "id": "A3",
+      "title": "A guardian posts a piece before the owner is quiet",
+      "stoppedBy": "Contract NotQuietYet(opensAt)",
+      "kind": "chain",
+      "refusal": "NotQuietYet",
+      "tx": "0xd9907ad7f86ce7cb79402aada530bacbbdf65cdff294fcf11897c2cd0be870a2",
+      "reverted": true,
+      "opened": false,
+      "detail": "refused as expected",
+      "at": "2026-12-01T10:34:11.401Z"
+    },
+    {
+      "id": "A4",
+      "title": "Stolen owner classical key forges \"I'm here\" to lock the heirs out",
+      "stoppedBy": "pqcVerify: BadPqcSignature",
+      "kind": "chain",
+      "refusal": "BadPqcSignature",
+      "tx": "0xc54a0af88f94cb5aafe123be12e6b6fe9f7e0fe7f8f549bbe7545ee1bc4acc3e",
+      "reverted": true,
+      "opened": false,
+      "detail": "refused as expected",
+      "at": "2026-12-01T10:34:12.806Z"
+    },
+    {
+      "id": "A5",
+      "title": "Stolen owner classical key amends the heir to the thief",
+      "stoppedBy": "pqcVerify: BadPqcSignature",
+      "kind": "chain",
+      "refusal": "BadPqcSignature",
+      "tx": "0xae7f09959003ff8742e3d89687841eac73194b0ea56cc2b4a77f7c8dc4bcf3c8",
+      "reverted": true,
+      "opened": false,
+      "detail": "refused as expected",
+      "at": "2026-12-01T10:34:14.182Z"
+    },
+    {
+      "id": "L-checkin",
+      "title": "A real check-in (control)",
+      "stoppedBy": "accepted by design",
+      "kind": "chain",
+      "tx": "0xfc38cfae7e63adcd46a31e7f3213f0c59eb56badd8ac1a0a495b9e11199634c5",
+      "opened": false,
+      "detail": "owner signature accepted",
+      "at": "2026-12-01T10:34:27.481Z"
+    },
+    {
+      "id": "A6",
+      "title": "Replay an old check-in",
+      "stoppedBy": "Contract NonceUsed",
+      "kind": "chain",
+      "refusal": "NonceUsed",
+      "tx": "0x0f18828573b219bf5abbd039432c4b8bbb073c0d6c7eaf7a74d3efdd1eae53ad",
+      "reverted": true,
+      "opened": false,
+      "detail": "refused as expected",
+      "at": "2026-12-01T10:34:29.028Z"
+    },
+    {
+      "id": "A11",
+      "title": "A piece from the old epoch after the owner amended",
+      "stoppedBy": "Contract StaleEpoch",
+      "kind": "chain",
+      "refusal": "StaleEpoch",
+      "tx": "0xaeb9652ebe44f1d9c4f3a55e147696e0b784c5308fc1ef663b6ffa3d7e321336",
+      "reverted": true,
+      "opened": false,
+      "detail": "refused as expected",
+      "at": "2026-12-01T10:34:41.279Z"
+    },
+    {
+      "id": "L2",
+      "title": "Owner checks in during the grace period; release is cancelled",
+      "stoppedBy": "Contract: a check-in resets the clock",
+      "kind": "chain",
+      "tx": "0x9e064a8747169bb2688b00584b79a442067448de1012bebe648dbc8a712c9a4b",
+      "opened": false,
+      "detail": "state before: quiet; after: living",
+      "at": "2026-12-01T10:36:18.428Z"
+    },
+    {
+      "id": "L3a",
+      "title": "Guardian 1 presses Hold once",
+      "stoppedBy": "accepted by design",
+      "kind": "chain",
+      "tx": "0xa27e5db8c171103bea9856f136cc23c692286b1a4407ee713b3b92728a9272ac",
+      "opened": false,
+      "detail": "opensAt pushed by one grace period",
+      "at": "2026-12-01T10:36:20.928Z"
+    },
+    {
+      "id": "L3",
+      "title": "A second Hold by the same guardian",
+      "stoppedBy": "Contract AlreadyHeld",
+      "kind": "chain",
+      "refusal": "AlreadyHeld",
+      "tx": "0x48da67eb2ccb9e5b3ae596aba7e647ca6e29d8ca8a3d63fd3b9076f0d6c43917",
+      "reverted": true,
+      "opened": false,
+      "detail": "refused as expected",
+      "at": "2026-12-01T10:36:26.646Z"
+    },
+    {
+      "id": "A10",
+      "title": "Forged guardian signature on a piece",
+      "stoppedBy": "pqcVerify: BadPqcSignature",
+      "kind": "chain",
+      "refusal": "BadPqcSignature",
+      "tx": "0xa78088ff9f27a32b60003e2a6e1436abb51f6cbb8d59b67e822fca64a2339cba",
+      "reverted": true,
+      "opened": false,
+      "detail": "refused as expected",
+      "at": "2026-12-01T10:38:09.971Z"
+    },
+    {
+      "id": "A12",
+      "title": "The relayer swaps the piece bytes in flight",
+      "stoppedBy": "Signature covers keccak(sealedShare): BadPqcSignature",
+      "kind": "chain",
+      "refusal": "BadPqcSignature",
+      "tx": "0x1765864daf21f7c06eded630ee0a1abf7cb4200ae869d394b0b92331674b0385",
+      "reverted": true,
+      "opened": false,
+      "detail": "refused as expected",
+      "at": "2026-12-01T10:38:15.797Z"
+    },
+    {
+      "id": "L1.1",
+      "title": "Guardian 2 releases (guardian 1 absent)",
+      "stoppedBy": "accepted by design",
+      "kind": "chain",
+      "tx": "0xecdcd51680aa33c9b956c47be40640e40f00df400da55395adc97c51a38311e7",
+      "opened": false,
+      "detail": "re-sealed to the heir",
+      "at": "2026-12-01T10:38:21.968Z"
+    },
+    {
+      "id": "L1.2",
+      "title": "Guardian 3 releases (guardian 1 absent)",
+      "stoppedBy": "accepted by design",
+      "kind": "chain",
+      "tx": "0x9abf4824a645bcc04f4afa8467cb04eb2245801a9de38632dc94e1b60458e2b6",
+      "opened": false,
+      "detail": "re-sealed to the heir",
+      "at": "2026-12-01T10:38:24.471Z"
+    },
+    {
+      "id": "L1",
+      "title": "One of three guardians absent; the estate still opens on time",
+      "stoppedBy": "2-of-3 threshold",
+      "kind": "chain",
+      "opened": false,
+      "detail": "state: released",
+      "at": "2026-12-01T10:38:24.606Z"
+    },
+    {
+      "id": "A9",
+      "title": "Stolen heir classical key claims the bequest",
+      "stoppedBy": "pqcVerify: BadPqcSignature",
+      "kind": "chain",
+      "refusal": "BadPqcSignature",
+      "tx": "0x44f1c7d7559f75a9e810be429fd2716bc08148c67bd85bc5a1fca7e1f9625ef1",
+      "reverted": true,
+      "opened": false,
+      "detail": "refused as expected",
+      "at": "2026-12-01T10:38:26.092Z"
+    },
+    {
+      "id": "A9b",
+      "title": "Bequest after the claim attempt",
+      "stoppedBy": "state check",
+      "kind": "chain",
+      "opened": false,
+      "detail": "bequest still held by the contract: 10000000000000000 wei",
+      "at": "2026-12-01T10:38:26.212Z"
+    }
+  ],
+  "fixtures": {
+    "living": "0x84aba04a52baab03429951702b78e5b255f949adbca46895c4f82cfcfee284d8",
+    "release": "0x1da8c9dfd8b1dadee052156aa24f5f837fc9a92eac48d66a7266c50f1a95f6a7",
+    "grace": "0x4a6764a64e42019d222f1656b340f8cb85237356aa47175da6373cecffa07c0d"
+  }
+}
