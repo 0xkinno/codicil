@@ -4,7 +4,7 @@ import { relay, RELAY_ALLOWLIST, type RelayFn } from "@/lib/chain/client";
 import { count } from "@/lib/server/counters";
 import { setNx } from "@/lib/server/kv";
 
-export const maxDuration = 60;
+export const maxDuration = 120;
 
 /** Forwards allowlisted CodicilEstate calls. It simulates first, pays gas, and can neither forge nor read anything. */
 export async function POST(req: Request) {

@@ -3,7 +3,7 @@ import { accountFor, bankSend, balances } from "@/lib/chain/native";
 import { setNx, incr } from "@/lib/server/kv";
 import { count } from "@/lib/server/counters";
 
-export const maxDuration = 60;
+export const maxDuration = 120;
 const AMOUNT = 1_000_000n; // 1 test QOR
 const DAILY_CAP = 150;
 

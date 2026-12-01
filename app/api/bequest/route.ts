@@ -5,7 +5,7 @@ import { relay } from "@/lib/chain/client";
 import { setNx } from "@/lib/server/kv";
 import { count } from "@/lib/server/counters";
 
-export const maxDuration = 60;
+export const maxDuration = 120;
 const AMOUNT = 10_000_000_000_000_000n; // 0.01 test QOR
 /** Test treasury adds a small demo bequest to a demo-pace estate, once. Real bequests are deposited by their owners. */
 export async function POST(req: Request) {
