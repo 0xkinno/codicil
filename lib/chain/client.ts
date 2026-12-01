@@ -23,16 +23,13 @@ export function deployment(): { contract: Hex; fusd: Hex; deployTx: Hex } {
 export const RELAY_ALLOWLIST = ["seal", "checkIn", "hold", "releaseShare", "claim", "amend", "revoke", "repinHeir", "deposit"] as const;
 export type RelayFn = (typeof RELAY_ALLOWLIST)[number];
 
-let windowChecked = 0;
 async function ensureWindow(role: string) {
-  if (Date.now() - windowChecked < 20_000) return;
   const acc = await accountFor(role);
   const w = await windowLive(acc);
-  if (!w.found || !w.live || w.remainingTxs < 3n || w.remainingBlocks < 200n) {
+  if (!w.found || !w.live || w.remainingTxs < 4n || w.remainingBlocks < 200n) {
     await openWindow(acc, 3000n, 30n, 7_000_000n);
     await new Promise((r) => setTimeout(r, 7000));
   }
-  windowChecked = Date.now();
 }
 
 // one transaction at a time per process so account nonces never collide

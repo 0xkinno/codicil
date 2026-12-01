@@ -8,7 +8,7 @@ import { attempt, relay } from "../lib/chain/client";
 import { NET } from "../lib/chain/native";
 import { ctx, estateId, getEstate, hex, nowSec, opensAt, sealEstateTx, sign, stateOf, explorerTx } from "../lib/chain/estate";
 import { checkInText, claimText, amendText, holdText, shareText, termsHash } from "../lib/chain/texts";
-import { fetchBundle, FUSD } from "../lib/chain/reader";
+import { fetchBundle, FUSD, read } from "../lib/chain/reader";
 import { sealEstate, encodeBundle, decodeBundle, PURPOSE, contentKey, guardianReseal } from "../lib/crypto/estate";
 import { termsFor } from "../lib/chain/estate";
 import { gcm } from "@noble/ciphers/aes.js";
@@ -49,6 +49,8 @@ async function main() {
     await fixture("lab-release", owner, heir, gs, 120, 60),
     await fixture("lab-grace", owner, heir, gs, 120, 60),
   ];
+  // a small bequest in the release fixture, so the claim attack has something to steal
+  await relay("deposit", [f2.id, ZERO, 10_000_000_000_000_000n], { value: 10_000_000_000_000_000n });
   const E1 = await getEstate(f1.id as Hex);
 
   // ---- off-chain attacks on the real sealed bundle read back from the public record
@@ -164,6 +166,8 @@ async function main() {
     const ex = exp();
     await chainAttack("A9", "Stolen heir classical key claims the bequest", "pqcVerify: BadPqcSignature", "claim",
       [f2.id, thief.acc.evm, ZERO, BigInt(ex), sign(thief, claimText(ctx(), f2.id as Hex, heir.acc.evm, thief.acc.evm, ZERO, 1, ex))], "BadPqcSignature");
+    const left = await read<bigint>("bequestToken", [f2.id, ZERO]);
+    push({ id: "A9b", title: "Bequest after the claim attempt", stoppedBy: "state check", kind: "chain", opened: false, detail: `bequest still held by the contract: ${left} wei` });
   }
 
   const attempts = rows.filter((r) => /^A\d+$/.test(r.id));
