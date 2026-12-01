@@ -1,0 +1,121 @@
+{
+  "network": "qorechain-diana",
+  "contract": "0xa0beabd5d170b426d6aa435bd11f3b8f58cbcfdd",
+  "estateId": "0x64fe336cbec0091947db63330211cc9b2f5d78401bf219eb5d0a92fe028682e8",
+  "salt": "0x3bf127ece2cde1d7446c740c8a0d7fb1175d2a002d05be6ade2d901dada99619",
+  "demoPace": true,
+  "quietSeconds": 120,
+  "graceSeconds": 60,
+  "parties": {
+    "owner": "qor174dd2kn3k7w3rqjrs2wvnu22e3qj9ju03v62yy",
+    "heir": "qor1qg39ucjcpgwfn0jqclu7kjrvss76w0d2atwsww",
+    "guardians": [
+      "qor1yvw75aakfj0kwwc0xx4hn5une8yvmggxfjv5ly",
+      "qor1jnx5vjn8z4paqtgfkda0uwsqpxxzjfwj5nk5zf",
+      "qor165u85rda9vvvr2t2a6gqnh5fmcn3rs5gdepdqg"
+    ],
+    "claimedTo": "0x964db9e6e36C0a16b4d051a11B16311E1dBC45D1"
+  },
+  "letterBytes": 135,
+  "finalState": "settled",
+  "steps": [
+    {
+      "step": "seal (owner ML-DSA-87 signature, relayer paid gas)",
+      "hash": "0x6fef796eb74add2512b73c4a489f826f60b801dc37f95332d6cf60ab846f2109",
+      "note": "estate 0x64fe336cbec0091947db63330211cc9b2f5d78401bf219eb5d0a92fe028682e8; bundle 8983 bytes; gas 1500000",
+      "at": "2026-12-01T10:16:24.249Z",
+      "explorer": "https://explore.qore.network/tx/6fef796eb74add2512b73c4a489f826f60b801dc37f95332d6cf60ab846f2109"
+    },
+    {
+      "step": "deposit 0.2 QOR",
+      "hash": "0xfac7dd76c98a572eedd374f0a26a737d2984ab3c101d2ade0c6621ad1b249fd1",
+      "at": "2026-12-01T10:16:25.639Z",
+      "explorer": "https://explore.qore.network/tx/fac7dd76c98a572eedd374f0a26a737d2984ab3c101d2ade0c6621ad1b249fd1"
+    },
+    {
+      "step": "deposit 5 fUSD",
+      "hash": "0x6974434d6cd723e237cc1981bf1d99695d76791d68418864e6d35a6e19d3b7ea",
+      "at": "2026-12-01T10:16:28.252Z",
+      "explorer": "https://explore.qore.network/tx/6974434d6cd723e237cc1981bf1d99695d76791d68418864e6d35a6e19d3b7ea"
+    },
+    {
+      "step": "check-in (owner signature)",
+      "hash": "0x6e62078d6bef1f817f49101caa79d03b67b798206c4633bcd3e7565af1ec5aa2",
+      "at": "2026-12-01T10:16:29.747Z",
+      "explorer": "https://explore.qore.network/tx/6e62078d6bef1f817f49101caa79d03b67b798206c4633bcd3e7565af1ec5aa2"
+    },
+    {
+      "step": "state now",
+      "note": "living",
+      "at": "2026-12-01T10:16:29.880Z"
+    },
+    {
+      "step": "state after quiet time",
+      "note": "quiet",
+      "at": "2026-12-01T10:18:33.223Z"
+    },
+    {
+      "step": "guardian 1 hold (+60s)",
+      "hash": "0x65f8c0ba6d7384191d4044c2b486c135a73ae0786fe3f6788ca99ad9d878826f",
+      "at": "2026-12-01T10:18:38.985Z",
+      "explorer": "https://explore.qore.network/tx/65f8c0ba6d7384191d4044c2b486c135a73ae0786fe3f6788ca99ad9d878826f"
+    },
+    {
+      "step": "opensAt after hold",
+      "note": "2026-12-01T10:20:28.000Z",
+      "at": "2026-12-01T10:18:39.040Z"
+    },
+    {
+      "step": "guardian 2 releases share (re-sealed to the heir)",
+      "hash": "0xedf0a12e8c1ddcac56af0caa3964388de8ab1f1392b17c7d2defbf14becb5039",
+      "at": "2026-12-01T10:20:36.457Z",
+      "explorer": "https://explore.qore.network/tx/edf0a12e8c1ddcac56af0caa3964388de8ab1f1392b17c7d2defbf14becb5039"
+    },
+    {
+      "step": "guardian 3 releases share (re-sealed to the heir)",
+      "hash": "0x52372acd07e94fb7264b97acb526dc47513aac252823050ec3227c1a4c394786",
+      "at": "2026-12-01T10:20:37.844Z",
+      "explorer": "https://explore.qore.network/tx/52372acd07e94fb7264b97acb526dc47513aac252823050ec3227c1a4c394786"
+    },
+    {
+      "step": "state",
+      "note": "released",
+      "at": "2026-12-01T10:20:37.893Z"
+    },
+    {
+      "step": "heir reads released shares from the public record",
+      "note": "2 shares verified against the on-chain hash",
+      "at": "2026-12-01T10:20:38.226Z"
+    },
+    {
+      "step": "heir opens the letter",
+      "note": "decrypted letter matches the sealed text",
+      "at": "2026-12-01T10:20:38.240Z"
+    },
+    {
+      "step": "owner copy still readable",
+      "note": "yes",
+      "at": "2026-12-01T10:20:38.244Z"
+    },
+    {
+      "step": "heir claims QOR to 0x964db9e6e36C0a16b4d051a11B16311E1dBC45D1",
+      "hash": "0x13c64789fc27bee5cd9c5c37e9a99fd5f0a2b0f9e6a2c9bab9548711243192b0",
+      "at": "2026-12-01T10:20:43.750Z",
+      "explorer": "https://explore.qore.network/tx/13c64789fc27bee5cd9c5c37e9a99fd5f0a2b0f9e6a2c9bab9548711243192b0"
+    },
+    {
+      "step": "heir claims fUSD to 0x964db9e6e36C0a16b4d051a11B16311E1dBC45D1",
+      "hash": "0xc983e6a367401396cd099548a3015e97c1bc3cd40927ef9d0bef1f694d48e410",
+      "at": "2026-12-01T10:20:45.426Z",
+      "explorer": "https://explore.qore.network/tx/c983e6a367401396cd099548a3015e97c1bc3cd40927ef9d0bef1f694d48e410"
+    },
+    {
+      "step": "final state",
+      "note": "settled",
+      "at": "2026-12-01T10:20:45.476Z"
+    }
+  ],
+  "label": "recorded live run on diana",
+  "recordedAt": "2026-12-01T10:20:45.528Z",
+  "letterPlaintext": "Marco, the seed phrase is in the grey tin under the stairs, the second word is lantern. Forgive me for the quiet. I love you both. Dana"
+}

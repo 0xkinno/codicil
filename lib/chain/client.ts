@@ -35,7 +35,36 @@ async function ensureWindow(role: string) {
   windowChecked = Date.now();
 }
 
-export async function relay(fn: RelayFn, args: readonly unknown[], opts: { role?: string; value?: bigint } = {}) {
+// one transaction at a time per process so account nonces never collide
+let chainLock: Promise<unknown> = Promise.resolve();
+const serial = <T,>(f: () => Promise<T>): Promise<T> => { const run = chainLock.then(f, f); chainLock = run.catch(() => undefined); return run; };
+
+export function relay(fn: RelayFn, args: readonly unknown[], opts: { role?: string; value?: bigint } = {}) {
+  return serial(() => relayOnce(fn, args, opts));
+}
+
+/** For the break lab only: simulate to learn the refusal, then send the transaction anyway so the refusal has a receipt. */
+export function attempt(fn: RelayFn, args: readonly unknown[], opts: { role?: string; value?: bigint } = {}) {
+  return serial(async () => {
+    const { contract } = deployment();
+    const role = opts.role ?? "RELAYER";
+    const acc = await accountFor(role);
+    const account = privateKeyToAccount(acc.privateKey as Hex);
+    let refusal: string | null = null;
+    try {
+      await publicClient.simulateContract({ address: contract, abi: codicilAbi, functionName: fn as any, args: args as any, account, value: opts.value });
+    } catch (e: any) {
+      refusal = (e?.cause?.data?.errorName ?? e?.cause?.errorName ?? /Error: (\w+)\(/.exec(String(e?.shortMessage ?? e?.message))?.[1] ?? String(e?.shortMessage ?? e).slice(0, 120)) as string;
+    }
+    await ensureWindow(role);
+    const wallet = createWalletClient({ account, chain, transport: http() });
+    const hash = await wallet.writeContract({ address: contract, abi: codicilAbi, functionName: fn as any, args: args as any, value: opts.value, gas: 2_000_000n, maxFeePerGas: 250_000_000_000n, maxPriorityFeePerGas: 1_000_000_000n } as any);
+    const receipt = await publicClient.waitForTransactionReceipt({ hash, timeout: 90_000 });
+    return { hash, receipt, refusal, mined: receipt.status };
+  });
+}
+
+async function relayOnce(fn: RelayFn, args: readonly unknown[], opts: { role?: string; value?: bigint } = {}) {
   if (!RELAY_ALLOWLIST.includes(fn)) throw new Error(`relay refused: ${String(fn)} is not allowlisted`);
   const { contract } = deployment();
   const role = opts.role ?? "RELAYER";
