@@ -1,9 +1,15 @@
 /** Upstash Redis over REST (KV_REST_API_URL / KV_REST_API_TOKEN) with an in-memory fallback for local runs. */
-const url = process.env.KV_REST_API_URL, token = process.env.KV_REST_API_TOKEN;
+const pick = (...names: string[]) => names.map((n) => process.env[n]).find(Boolean);
+// the Vercel Upstash integration names these KV_REST_API_*, or <PREFIX>_REST_API_* when a prefix is set at connect time
+const url = pick("KV_REST_API_URL", "STORAGE_REST_API_URL", "STORAGE_KV_REST_API_URL", "UPSTASH_REDIS_REST_URL");
+const token = pick("KV_REST_API_TOKEN", "STORAGE_REST_API_TOKEN", "STORAGE_KV_REST_API_TOKEN", "UPSTASH_REDIS_REST_TOKEN");
+// the database may be shared with other projects: every key is namespaced
+const NS = "codicil:";
 const mem = new Map<string, string>();
 export const kvConfigured = Boolean(url && token);
 
-async function cmd(...args: (string | number)[]): Promise<any> {
+async function cmd(...rawArgs: (string | number)[]): Promise<any> {
+  const args = rawArgs.map((a, i) => (i === 1 && typeof a === "string" ? NS + a : a)); // key is always the second token
   const r = await fetch(`${url}`, { method: "POST", headers: { authorization: `Bearer ${token}`, "content-type": "application/json" }, body: JSON.stringify(args) });
   const j = await r.json();
   if (j.error) throw new Error(j.error);

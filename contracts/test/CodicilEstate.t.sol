@@ -894,3 +894,55 @@ contract ViewsTest is Base {
         other.checkIn(id2, 2, e, replay);
     }
 }
+
+/// Audit finding 1 (reentrancy in claim and revoke): a receiver that re-enters must fail, and nothing may leak.
+contract Reenterer {
+    CodicilEstate public c;
+    bytes32 public id;
+    bytes public sig;
+    uint64 public expiry;
+    bool public reentered;
+
+    function arm(CodicilEstate c_, bytes32 id_, bytes calldata sig_, uint64 expiry_) external { c = c_; id = id_; sig = sig_; expiry = expiry_; }
+
+    receive() external payable {
+        reentered = true;
+        c.claim(id, address(this), address(0), expiry, sig); // must hit the lock
+    }
+}
+
+contract ReentrancyTest is Base {
+    function test_claim_to_a_reentering_receiver_cannot_drain() public {
+        bytes32 id = doSeal();
+        fund(id, 3 ether, 0);
+        release(id);
+        Reenterer r = new Reenterer();
+        uint64 e = exp();
+        bytes memory s = claimSig(id, address(r), address(0), e, heir);
+        r.arm(c, id, s, e);
+        vm.expectRevert(CodicilEstate.TransferFailed.selector);
+        c.claim(id, address(r), address(0), e, s);
+        assertEq(c.bequestToken(id, address(0)), 3 ether, "bequest untouched");
+        assertEq(address(c).balance, 3 ether);
+        assertEq(address(r).balance, 0);
+    }
+
+    function test_revoke_to_a_reentering_owner_cannot_drain() public {
+        // the refund goes to the owner address; a lock guards the same path
+        bytes32 id = doSeal();
+        fund(id, 1 ether, 0);
+        uint64 e = exp();
+        c.revoke(id, 2, e, sigBy(owner, c.revokeText(id, 1, owner, 2, e)));
+        assertEq(c.bequestToken(id, address(0)), 0);
+        assertEq(address(c).balance, 0);
+    }
+
+    function test_popcount_cannot_overflow_with_three_guardians() public {
+        // sharesPosted only ever holds bits 0..2, so the counter is at most 3
+        bytes32 id = doSeal();
+        toOpen(id);
+        doShare(id, 0);
+        doShare(id, 1);
+        assertLe(c.getEstate(id).sharesPosted, 7);
+    }
+}

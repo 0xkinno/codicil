@@ -3,7 +3,7 @@
 [![Live site](https://img.shields.io/badge/live-codicil-ivory.vercel.app-1F8A5B)](https://codicil-ivory.vercel.app)
 [![Proof](https://img.shields.io/badge/proof-testnet%20runs-7C4DFF)](https://codicil-ivory.vercel.app/proof)
 ![Build Before Q-Day](https://img.shields.io/badge/Build%20Before%20Q--Day-Encrypted%20Apps-E2482B)
-![Tests](https://img.shields.io/badge/foundry%20tests-134%20passing-1F8A5B)
+![Tests](https://img.shields.io/badge/foundry%20tests-137%20passing-1F8A5B)
 ![License](https://img.shields.io/badge/license-MIT-17161C)
 
 **Codicil seals a letter and a bequest for the people you love, on a public ledger, under ML-KEM-1024. It opens only after you go quiet, only for the heir you named, and never for a quantum computer.**
@@ -59,7 +59,7 @@ Three mechanisms: **the check-in** (one ML-DSA-87 signature), **the seal** (lett
 | client-side encryption and decryption | all sealing and opening happens in the browser: `lib/browser/actions.ts`, `app/heir/[id]/page.tsx` |
 | works as described | recorded lifecycle on diana, final state settled: [docs/proof/recorded-run.json](docs/proof/recorded-run.json) |
 | QoreChain tech usage verified on repo and chain | every state change is checked by `pqcVerify` against `pqcKeyStatus`; receipts in the recorded run and the lab |
-| post-quantum correctness and security | 134 Foundry tests including malformed precompile answers, fuzz, and 6 invariants: [docs/proof/tests.txt](docs/proof/tests.txt) |
+| post-quantum correctness and security | 137 Foundry tests including malformed precompile answers, fuzz, and 6 invariants: [docs/proof/tests.txt](docs/proof/tests.txt) |
 | originality | release on silence, key pinning, a bequest, and guardians that cannot open alone |
 | clarity, UX and documentation | this README, `/docs`, `docs/THREAT_MODEL.md`, `docs/DESIGN.md` |
 
