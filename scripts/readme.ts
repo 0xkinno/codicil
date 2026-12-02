@@ -14,9 +14,7 @@ const chainAttacks = attacks.filter((r: any) => r.kind === "chain").length;
 const pend = existsSync("docs/FINDINGS.md");
 const step = (name: string) => rec.steps.find((s: any) => s.step.startsWith(name));
 
-const md = `<p align="center">
-  <a href="${SITE}"><img src="docs/readme/landing.png" alt="Codicil landing page" width="100%"></a>
-</p>
+const md = `<h1 align="center">Codicil</h1>
 
 <p align="center">
   <a href="${SITE}"><img alt="Live app" src="https://img.shields.io/badge/live%20app-codicil--ivory.vercel.app-1F8A5B"></a>
@@ -38,7 +36,7 @@ const md = `<p align="center">
 </p>
 
 <p align="center">
-  <img src="docs/readme/banner.png" alt="Codicil. Seal it now. It opens when you go quiet." width="100%">
+  <a href="${SITE}"><img src="docs/readme/landing.png" alt="Codicil landing page" width="100%"></a>
 </p>
 
 ---
@@ -129,7 +127,7 @@ A recorded run of the whole lifecycle is always available at [${SITE}/heir/recor
 |---|---|
 | Public GitHub repository | this repository |
 | README | this file |
-| Featured image | the banner at the top, 1200x675 |
+| Featured image | the landing-page image at the top; the 16:9 cover is on the project page |
 | Video of up to 3 minutes | [the demo film](${VIDEO}), 2:50 |
 | Testnet addresses | listed below, with explorer links |
 | Original work, built during the event | all code written for the fest; every library and kit is credited under [Credits](#credits) |

@@ -1,6 +1,4 @@
-<p align="center">
-  <a href="https://codicil-ivory.vercel.app"><img src="docs/readme/landing.png" alt="Codicil landing page" width="100%"></a>
-</p>
+<h1 align="center">Codicil</h1>
 
 <p align="center">
   <a href="https://codicil-ivory.vercel.app"><img alt="Live app" src="https://img.shields.io/badge/live%20app-codicil--ivory.vercel.app-1F8A5B"></a>
@@ -22,7 +20,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/readme/banner.png" alt="Codicil. Seal it now. It opens when you go quiet." width="100%">
+  <a href="https://codicil-ivory.vercel.app"><img src="docs/readme/landing.png" alt="Codicil landing page" width="100%"></a>
 </p>
 
 ---
@@ -113,7 +111,7 @@ A recorded run of the whole lifecycle is always available at [https://codicil-iv
 |---|---|
 | Public GitHub repository | this repository |
 | README | this file |
-| Featured image | the banner at the top, 1200x675 |
+| Featured image | the landing-page image at the top; the 16:9 cover is on the project page |
 | Video of up to 3 minutes | [the demo film](https://youtu.be/e0druM5jgrE), 2:50 |
 | Testnet addresses | listed below, with explorer links |
 | Original work, built during the event | all code written for the fest; every library and kit is credited under [Credits](#credits) |
