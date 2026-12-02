@@ -103,20 +103,51 @@ A recorded run of the whole lifecycle is always available at [https://codicil-iv
 | **Probes of the chain itself** | What we measured and what surprised us. [docs/FINDINGS.md](docs/FINDINGS.md) |
 | **Daily verification** | A GitHub Action re-reads the chain and the site every day. `npm run verify` does the same on your machine. |
 
+## Built for Build Before Q-Day
+
+**Event:** Build Before Q-Day, the QoreChain Developer Fest, on QoreChain testnet `qorechain-diana` (EVM chain id 9800).
+**Track:** Encrypted Apps, "Build an application using post-quantum encryption for QoreChain-addressed recipients".
+**Also entered:** Best AI-Native Build ([AI_USAGE.md](AI_USAGE.md)) and the Regional Award, Middle East and Africa (Nigeria). Solo builder: [0xkinno](https://github.com/0xkinno).
+
+| Fest rule | How Codicil meets it |
+|---|---|
+| Public GitHub repository | this repository |
+| README | this file |
+| Featured image | the banner at the top, 1200x675 |
+| Video of up to 3 minutes | [the demo film](https://youtu.be/e0druM5jgrE), 2:50 |
+| Testnet addresses | listed below, with explorer links |
+| Original work, built during the event | all code written for the fest; every library and kit is credited under [Credits](#credits) |
+| Licence file, MIT or Apache-2.0 | [MIT](LICENSE) |
+
+**Testnet addresses**
+
+| Role | Address |
+|---|---|
+| CodicilEstate contract | `qor15zl2h4w3wz6zd442gddaz8em3avvhn7aqheelq` (EVM `0xa0beabd5d170b426d6aa435bd11f3b8f58cbcfdd`) |
+| Deployer | `qor1k3he6evp6hrfv9r652ljf9gr5huxx7vtvptm9p` |
+| Relayer (pays gas) | `qor17cm3ra9gjh4v6faps5xhu9wjjjfxr89u0q0g6v` |
+| Recorded run, owner | `qor174dd2kn3k7w3rqjrs2wvnu22e3qj9ju03v62yy` |
+| Recorded run, heir | `qor1qg39ucjcpgwfn0jqclu7kjrvss76w0d2atwsww` |
+
 ## How it meets the bar
 
-| Requirement | Where it is shown |
+The jury scores every project on one rubric, and the Encrypted Apps track adds its own requirements. Each row below names the criterion and points to the file or receipt that proves it.
+
+| Rubric criterion | Weight | Where it is shown |
+|---|---|---|
+| works as described | 25% | recorded lifecycle on diana, final state settled: [recorded-run.json](docs/proof/recorded-run.json); a live judge path in two minutes at [/family](https://codicil-ivory.vercel.app/family) |
+| QoreChain tech usage verified on repo and chain | 25% | every state change is checked by `pqcVerify` against `pqcKeyStatus`; kits listed in the next section; receipts in the recorded run and the lab |
+| post-quantum correctness and security | 20% | 137 Foundry tests including malformed precompile answers, fuzz, and 6 invariants; 13 attacks, 0 opened; QoreChain AI audit 72/100 with every finding mapped ([AUDIT](docs/AUDIT.md)) |
+| originality | 15% | the key is silence: release on a verified absence of check-ins, key pinning, a bequest, and guardians who cannot open alone |
+| clarity, UX and documentation | 15% | this README, [docs/](docs), [THREAT_MODEL](docs/THREAT_MODEL.md), [DESIGN](docs/DESIGN.md), honest limits below |
+
+| Encrypted Apps requirement | Where it is shown |
 |---|---|
 | post-quantum encryption for QoreChain-addressed recipients | letters and keys sealed with QoreSeal to qor1 accounts: `lib/crypto/estate.ts`, recorded run step "heir opens the letter" |
 | ML-KEM-1024 encryption | `@qorechain/qoreseal` hybrid ML-KEM-1024 + X25519; A13 transcript in `docs/proof/attacks.json` |
 | registered recipient keys | recipient cards verified against the KEM registry and the ML-DSA-87 key on chain: `lib/chain/recipients.ts` |
 | ML-DSA key binding | heir and guardian key hashes pinned at seal: `contracts/src/CodicilEstate.sol` (`HeirKeyChanged`, `GuardianKeyChanged`) |
 | client-side encryption and decryption | all sealing and opening happens in the browser: `lib/browser/actions.ts`, `app/heir/[id]/page.tsx` |
-| works as described | recorded lifecycle on diana, final state settled: [docs/proof/recorded-run.json](docs/proof/recorded-run.json) |
-| QoreChain tech usage verified on repo and chain | every state change is checked by `pqcVerify` against `pqcKeyStatus`; receipts in the recorded run and the lab |
-| post-quantum correctness and security | 137 Foundry tests including malformed precompile answers, fuzz, and 6 invariants |
-| originality | release on silence, key pinning, a bequest, and guardians that cannot open alone |
-| clarity, UX and documentation | this README, [docs/](docs), [THREAT_MODEL](docs/THREAT_MODEL.md), [DESIGN](docs/DESIGN.md) |
 
 ## Built on QoreChain
 
