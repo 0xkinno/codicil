@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/readme/banner.png" alt="Codicil. Seal it now. It opens when you go quiet." width="100%">
+  <a href="https://codicil-ivory.vercel.app"><img src="docs/readme/landing.png" alt="Codicil landing page" width="100%"></a>
 </p>
 
 <p align="center">
@@ -21,16 +21,9 @@
   <a href="https://codicil-ivory.vercel.app/lab"><b>Try to break it</b></a>
 </p>
 
-<table>
-  <tr>
-    <td width="50%"><a href="https://codicil-ivory.vercel.app"><img src="docs/readme/landing.png" alt="Landing page"></a><br><sub><b>The front door.</b> One promise, one clock.</sub></td>
-    <td width="50%"><a href="https://codicil-ivory.vercel.app/family"><img src="docs/readme/family.png" alt="Try it as a family"></a><br><sub><b>Try it as a family.</b> An owner and an heir, live in your browser.</sub></td>
-  </tr>
-  <tr>
-    <td width="50%"><a href="https://codicil-ivory.vercel.app/heir/recorded"><img src="docs/readme/heir.png" alt="A letter that opened"></a><br><sub><b>A letter that opened.</b> Every step is a testnet receipt.</sub></td>
-    <td width="50%"><a href="https://codicil-ivory.vercel.app/lab"><img src="docs/readme/lab.png" alt="Break lab"></a><br><sub><b>The break lab.</b> 13 ways in, 0 opened.</sub></td>
-  </tr>
-</table>
+<p align="center">
+  <img src="docs/readme/banner.png" alt="Codicil. Seal it now. It opens when you go quiet." width="100%">
+</p>
 
 ---
 
@@ -77,6 +70,25 @@ release: a guardian opens a share and re-seals it to the heir (codicil/release)
 3. Open the estate page and watch the clock. Press **I'm here** to reset it, or wait.
 4. When the grace period ends the demo guardians release. Open the heir page, read your letter, and claim.
 5. Open [https://codicil-ivory.vercel.app/lab](https://codicil-ivory.vercel.app/lab) to see 13 early-open attempts and their receipts.
+
+<table width="100%">
+  <tr>
+    <td width="50%" align="center"><a href="https://codicil-ivory.vercel.app/proof"><img src="docs/readme/proof.png" alt="Proof" width="100%"></a></td>
+    <td width="50%" align="center"><a href="https://codicil-ivory.vercel.app/family"><img src="docs/readme/family.png" alt="Try it as a family" width="100%"></a></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Proof</b></td>
+    <td align="center"><b>Try it as a family</b></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><a href="https://codicil-ivory.vercel.app/heir/recorded"><img src="docs/readme/heir.png" alt="A letter that opened" width="100%"></a></td>
+    <td width="50%" align="center"><a href="https://codicil-ivory.vercel.app/lab"><img src="docs/readme/lab.png" alt="Break lab" width="100%"></a></td>
+  </tr>
+  <tr>
+    <td align="center"><b>A letter that opened</b></td>
+    <td align="center"><b>Break lab</b></td>
+  </tr>
+</table>
 
 A recorded run of the whole lifecycle is always available at [https://codicil-ivory.vercel.app/heir/recorded](https://codicil-ivory.vercel.app/heir/recorded). Its state is read from the chain every time you load it.
 
