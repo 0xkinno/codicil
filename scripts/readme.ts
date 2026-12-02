@@ -6,6 +6,7 @@ const tests: Record<string, string> = {};
 for (const l of readFileSync("docs/proof/tests.txt", "utf8").split("\n")) { const m = l.match(/^(\w+): (.*)$/); if (m) tests[m[1]] = m[2]; }
 const atk = j("docs/proof/attacks.json");
 const rec = j("docs/proof/recorded-run.json");
+const VIDEO = "https://youtu.be/e0druM5jgrE";
 const SITE = process.env.SITE_URL ?? "https://codicil-ivory.vercel.app";
 const ex = (h: string) => `https://explore.qore.network/tx/${h}`;
 const attacks = atk.rows.filter((r: any) => /^A\d+$/.test(r.id)).sort((a: any, b: any) => +a.id.slice(1) - +b.id.slice(1));
@@ -16,6 +17,7 @@ const step = (name: string) => rec.steps.find((s: any) => s.step.startsWith(name
 const md = `# Codicil
 
 [![Live site](https://img.shields.io/badge/live-${encodeURIComponent(SITE.replace("https://", ""))}-1F8A5B)](${SITE})
+[![Demo video](https://img.shields.io/badge/demo-YouTube-E2482B)](${VIDEO})
 [![Proof](https://img.shields.io/badge/proof-testnet%20runs-7C4DFF)](${SITE}/proof)
 ![Build Before Q-Day](https://img.shields.io/badge/Build%20Before%20Q--Day-Encrypted%20Apps-E2482B)
 ![Tests](https://img.shields.io/badge/foundry%20tests-${tests.total_passed}%20passing-1F8A5B)
@@ -31,6 +33,7 @@ Dana Whitfield, 47, a flight nurse in Tucson, holds her family's savings in self
 
 | What | Where |
 |---|---|
+| Demo video (3 min) | ${VIDEO} |
 | Live app | ${SITE} |
 | Try it as a family (judge door) | ${SITE}/family |
 | A released estate (recorded live run) | ${SITE}/heir/recorded |

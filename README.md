@@ -1,6 +1,7 @@
 # Codicil
 
 [![Live site](https://img.shields.io/badge/live-codicil-ivory.vercel.app-1F8A5B)](https://codicil-ivory.vercel.app)
+[![Demo video](https://img.shields.io/badge/demo-YouTube-E2482B)](https://youtu.be/e0druM5jgrE)
 [![Proof](https://img.shields.io/badge/proof-testnet%20runs-7C4DFF)](https://codicil-ivory.vercel.app/proof)
 ![Build Before Q-Day](https://img.shields.io/badge/Build%20Before%20Q--Day-Encrypted%20Apps-E2482B)
 ![Tests](https://img.shields.io/badge/foundry%20tests-137%20passing-1F8A5B)
@@ -16,6 +17,7 @@ Dana Whitfield, 47, a flight nurse in Tucson, holds her family's savings in self
 
 | What | Where |
 |---|---|
+| Demo video (3 min) | https://youtu.be/e0druM5jgrE |
 | Live app | https://codicil-ivory.vercel.app |
 | Try it as a family (judge door) | https://codicil-ivory.vercel.app/family |
 | A released estate (recorded live run) | https://codicil-ivory.vercel.app/heir/recorded |

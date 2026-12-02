@@ -34,6 +34,7 @@ Proof: a recorded live run, 13 attacks with receipts, probes with raw output, a 
 
 **Video:** add at submission (3 minutes or less)
 
+**Demo video:** https://youtu.be/e0druM5jgrE
 **Demo:** https://codicil-ivory.vercel.app/family
 
 **Testnet addresses (qor1):**
